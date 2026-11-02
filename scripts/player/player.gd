@@ -97,6 +97,10 @@ var _landing_timer: float = 0.0
 var _is_flipping: bool = false
 var _last_flip_frame: int = -1
 
+## Configurable input buffer duration for gravity flips (seconds).
+@export var flip_input_buffer_duration: float = 0.10
+var _flip_buffer_timer: float = 0.0
+
 
 
 func _ready() -> void:
@@ -107,6 +111,14 @@ func _ready() -> void:
 	_invulnerability_timer = 0.0
 	_is_flipping = false
 	_last_flip_frame = -1
+	_flip_buffer_timer = 0.0
+
+	# Ensure pause/resume clears pending input buffers
+	if GameManager:
+		if not GameManager.game_paused.is_connected(clear_input_buffer):
+			GameManager.game_paused.connect(clear_input_buffer)
+		if not GameManager.game_resumed.is_connected(clear_input_buffer):
+			GameManager.game_resumed.connect(clear_input_buffer)
 
 	# Ensure visuals container is reset to clean baseline
 	if visuals:
@@ -161,6 +173,12 @@ func _physics_process(delta: float) -> void:
 			trail_particles.emitting = false
 		return
 
+	# Decay flip input buffer timer
+	if _flip_buffer_timer > 0.0:
+		_flip_buffer_timer -= delta
+		if _flip_buffer_timer < 0.0:
+			_flip_buffer_timer = 0.0
+
 	# Handle post-hit invulnerability countdown and blinking
 	if is_invulnerable and not is_in_cinematic:
 		_invulnerability_timer -= delta
@@ -196,6 +214,11 @@ func _physics_process(delta: float) -> void:
 			if runner_sprite:
 				runner_sprite.texture = TEX_LAND
 
+		# Execute buffered flip if a valid surface was reached within the buffer window
+		if _flip_buffer_timer > 0.0 and is_on_floor() and not _is_flipping and Engine.get_physics_frames() != _last_flip_frame:
+			_flip_buffer_timer = 0.0
+			phase_flip()
+
 	# Attract nearby eligible collectibles if Energy Magnet is active
 	if PowerUpManager and PowerUpManager.has_magnet():
 		_process_magnet_attraction(delta)
@@ -230,7 +253,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_flip:
 		var cur_frame := Engine.get_physics_frames()
 		if not _is_flipping and cur_frame != _last_flip_frame and is_on_floor():
+			_flip_buffer_timer = 0.0
 			phase_flip()
+			get_viewport().set_input_as_handled()
+		else:
+			# Buffer the flip request to be executed on landing if within the window
+			_flip_buffer_timer = flip_input_buffer_duration
 			get_viewport().set_input_as_handled()
 
 
@@ -240,9 +268,15 @@ func _input(_event: InputEvent) -> void:
 	pass
 
 
+## Clears any buffered flip request (e.g. on pause, respawn, or run restart).
+func clear_input_buffer() -> void:
+	_flip_buffer_timer = 0.0
+
+
 ## Execute the Phase Flip: reverse gravity, switch dimension, and trigger visual burst.
 ## Parameter force: allows bypassing grounded check (used in automated unit testing).
 func phase_flip(force: bool = false) -> void:
+	_flip_buffer_timer = 0.0
 	var cur_frame := Engine.get_physics_frames()
 	if not force:
 		if _is_flipping or cur_frame == _last_flip_frame or not is_on_floor():
@@ -344,6 +378,7 @@ func die() -> void:
 	# 3. Fatal crash flow
 	is_alive = false
 	velocity = Vector2.ZERO
+	clear_input_buffer()
 
 	if GameManager:
 		GameManager.player_damaged.emit()

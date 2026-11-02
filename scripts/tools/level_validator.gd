@@ -293,6 +293,15 @@ static func _check_curated_hazards(level_data: LevelData, report: ValidationRepo
 				if is_nan(r_dist) or is_inf(r_dist) or r_dist < 400.0:
 					report.add_error("ERR_INVALID_REVEAL_DISTANCE", "Cloaked hazard at index %d has invalid or unsafe reveal_distance %.1fpx (must be >= 400.0px)" % [i, r_dist], m)
 
+		# Optional Void Phase Shift Hazard Validation (World 4)
+		if event.has("void_shift") and bool(event["void_shift"]):
+			var s_dist: float = float(event.get("void_shift_dist", 480.0))
+			var w_dist: float = float(event.get("void_warning_dist", 680.0))
+			if is_nan(s_dist) or is_inf(s_dist) or s_dist < 400.0:
+				report.add_error("ERR_INVALID_VOID_SHIFT_DIST", "Void shift hazard at index %d has invalid or unsafe void_shift_dist %.1fpx (must be >= 400.0px)" % [i, s_dist], m)
+			if is_nan(w_dist) or is_inf(w_dist) or w_dist <= s_dist:
+				report.add_error("ERR_INVALID_VOID_WARN_DIST", "Void shift hazard at index %d has invalid void_warning_dist %.1fpx (must be > void_shift_dist %.1fpx)" % [i, w_dist, s_dist], m)
+
 		# Extraction gate boundary check
 		if level_data.target_distance > 0.0 and m >= (level_data.target_distance - 20.0):
 			report.add_warning("WARN_HAZARD_NEAR_GATE", "Hazard at index %d (m=%.1f) is placed at or past Extraction Gate boundary (%.1fm)" % [i, m, level_data.target_distance], m)

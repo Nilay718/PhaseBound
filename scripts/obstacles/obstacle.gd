@@ -11,6 +11,8 @@ extends Area2D
 signal phase_pulsed(new_phase: int)
 signal pulse_warning_started(next_phase: int)
 signal relic_revealed(actual_phase: int)
+signal void_shift_warning_started(next_phase: int)
+signal void_shifted(new_phase: int)
 
 ## Default configuration for World 3 Cloaked Relic Hazards
 const DEFAULT_REVEAL_DISTANCE: float = 560.0
@@ -33,6 +35,13 @@ var is_cloaked: bool = false
 var reveal_distance: float = DEFAULT_REVEAL_DISTANCE
 var is_revealed: bool = false
 
+## Void Phase Instability configuration (World 4)
+var is_void_shift: bool = false
+var void_warning_distance: float = 680.0
+var void_shift_distance: float = 480.0
+var is_void_warning: bool = false
+var is_void_shifted: bool = false
+
 @onready var visual: Polygon2D = $Visual
 @onready var inner_glow: Polygon2D = $InnerGlow
 @onready var outer_aura: Polygon2D = $OuterAura
@@ -46,6 +55,8 @@ var _ghost_warn_tween: Tween = null
 var _pulse_punch_tween: Tween = null
 var _relic_shimmer_tween: Tween = null
 var _reveal_tween: Tween = null
+var _void_warning_tween: Tween = null
+var _void_shift_punch_tween: Tween = null
 
 
 func _ready() -> void:
@@ -58,6 +69,8 @@ func _ready() -> void:
 		_apply_phase_visuals(false)
 		if is_pulsing:
 			_apply_reactor_gate_style()
+		if is_void_shift and outer_aura:
+			outer_aura.color = Color(0.70, 0.20, 0.95, 0.40)
 
 
 func _notification(what: int) -> void:
@@ -76,15 +89,23 @@ func _physics_process(delta: float) -> void:
 	# Scroll left at current game speed
 	position.x -= GameManager.game_speed * delta
 
-	# Process deterministic reactor pulse
+	# Process deterministic reactor pulse (World 2)
 	if is_pulsing and pulse_interval > 0.0:
 		_process_pulse(delta)
 
-	# Check cloaked relic reveal threshold
+	# Check cloaked relic reveal threshold (World 3)
 	if is_cloaked and not is_revealed:
 		var dist_to_player: float = position.x - _get_player_x()
 		if dist_to_player <= reveal_distance:
 			reveal()
+
+	# Process spatial Void Phase Shift (World 4)
+	if is_void_shift and not is_void_shifted:
+		var dist_to_player: float = position.x - _get_player_x()
+		if dist_to_player <= void_warning_distance and not is_void_warning:
+			_start_void_warning()
+		if dist_to_player <= void_shift_distance:
+			_trigger_void_phase_switch()
 
 	# Cleanup when off-screen left
 	if position.x < -120.0:
@@ -99,15 +120,18 @@ func _get_player_x() -> float:
 	return DEFAULT_PLAYER_X
 
 
-## Configures the obstacle's phase, optional deterministic pulse properties, and optional cloaking.
-## Backward-compatible: omitting pulse/cloak parameters keeps the obstacle 100% static and uncloaked.
+## Configures the obstacle's phase, optional deterministic pulse properties, cloaking, and void phase shifts.
+## Backward-compatible: omitting optional parameters keeps the obstacle 100% static and uncloaked.
 func setup(
 	phase: int,
 	p_pulse_interval: float = 0.0,
 	p_pulse_offset: float = 0.0,
 	p_warning_duration: float = 0.6,
 	p_is_cloaked: bool = false,
-	p_reveal_distance: float = DEFAULT_REVEAL_DISTANCE
+	p_reveal_distance: float = DEFAULT_REVEAL_DISTANCE,
+	p_is_void_shift: bool = false,
+	p_void_warning_distance: float = 680.0,
+	p_void_shift_distance: float = 480.0
 ) -> void:
 	obstacle_phase = phase
 	pulse_interval = p_pulse_interval
@@ -122,6 +146,12 @@ func setup(
 	reveal_distance = p_reveal_distance
 	is_revealed = not is_cloaked
 
+	is_void_shift = p_is_void_shift
+	void_warning_distance = p_void_warning_distance
+	void_shift_distance = p_void_shift_distance
+	is_void_warning = false
+	is_void_shifted = false
+
 	if is_inside_tree():
 		if is_cloaked and not is_revealed:
 			_apply_cloaked_relic_style()
@@ -129,6 +159,8 @@ func setup(
 			_apply_phase_visuals(false)
 			if is_pulsing:
 				_apply_reactor_gate_style()
+			if is_void_shift and outer_aura:
+				outer_aura.color = Color(0.70, 0.20, 0.95, 0.40)
 
 
 ## Reveals a cloaked relic hazard, transitioning it smoothly to its true collision phase.
@@ -368,6 +400,72 @@ func _stop_active_pulse() -> void:
 		inner_glow.modulate.a = 1.0
 
 
+## Starts readable Void Phase Instability warning predicting the impending polarity flip.
+func _start_void_warning() -> void:
+	is_void_warning = true
+	var next_phase: int = (obstacle_phase + 1) % 2
+	var next_color: Color = PhaseManager.phase_colors[next_phase]
+	void_shift_warning_started.emit(next_phase)
+
+	if not is_inside_tree() or not is_node_ready():
+		return
+
+	if _void_warning_tween and _void_warning_tween.is_valid():
+		_void_warning_tween.kill()
+
+	_void_warning_tween = create_tween().set_loops()
+	# High-frequency chromatic void glitch animation on core spine and inner glow
+	var spine_target: Color = next_color.lightened(0.5)
+	spine_target.a = 1.0
+	_void_warning_tween.tween_property(core_spine, "default_color", spine_target, 0.07)\
+		.set_ease(Tween.EASE_OUT)
+	_void_warning_tween.tween_property(core_spine, "default_color", Color.WHITE, 0.07)\
+		.set_ease(Tween.EASE_IN)
+
+	if core_spine:
+		core_spine.width = 4.5
+
+	if obstacle_phase != PhaseManager.current_phase:
+		if _ghost_warn_tween and _ghost_warn_tween.is_valid():
+			_ghost_warn_tween.kill()
+		_ghost_warn_tween = create_tween()
+		_ghost_warn_tween.tween_property(self, "modulate:a", 0.70, 0.12).set_ease(Tween.EASE_OUT)
+
+
+## Executes the Void Phase Switch and updates visual and collision state.
+func _trigger_void_phase_switch() -> void:
+	is_void_shifted = true
+	is_void_warning = false
+	if _void_warning_tween and _void_warning_tween.is_valid():
+		_void_warning_tween.kill()
+		_void_warning_tween = null
+	if _ghost_warn_tween and _ghost_warn_tween.is_valid():
+		_ghost_warn_tween.kill()
+		_ghost_warn_tween = null
+
+	# Invert phase
+	obstacle_phase = (obstacle_phase + 1) % 2
+
+	# Overlap protection: any player already overlapping is granted safe passage
+	_safe_overlapping_bodies.clear()
+	for body in get_overlapping_bodies():
+		if body.is_in_group("player"):
+			_safe_overlapping_bodies.append(body)
+
+	_apply_phase_visuals(true)
+
+	# Void distortion punch
+	if is_inside_tree():
+		if _void_shift_punch_tween and _void_shift_punch_tween.is_valid():
+			_void_shift_punch_tween.kill()
+		_void_shift_punch_tween = create_tween()
+		_void_shift_punch_tween.tween_property(visual, "scale:x", 1.30, 0.06).set_ease(Tween.EASE_OUT)
+		_void_shift_punch_tween.tween_property(visual, "scale:x", 1.0, 0.12).set_ease(Tween.EASE_IN)
+
+	void_shifted.emit(obstacle_phase)
+	_check_immediate_collision()
+
+
 func _cleanup_tweens() -> void:
 	if _pulse_tween and _pulse_tween.is_valid():
 		_pulse_tween.kill()
@@ -383,6 +481,10 @@ func _cleanup_tweens() -> void:
 		_relic_shimmer_tween.kill()
 	if _reveal_tween and _reveal_tween.is_valid():
 		_reveal_tween.kill()
+	if _void_warning_tween and _void_warning_tween.is_valid():
+		_void_warning_tween.kill()
+	if _void_shift_punch_tween and _void_shift_punch_tween.is_valid():
+		_void_shift_punch_tween.kill()
 
 
 ## Safety failsafe: returns true if an opposite-surface obstacle within horizontal

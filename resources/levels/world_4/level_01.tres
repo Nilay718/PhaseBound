@@ -56,7 +56,8 @@ curated_timeline = Array[Dictionary]([{
 }, {
 "m": 540.0,
 "phase": 1,
-"surface": "ceiling"
+"surface": "ceiling",
+"void_shift": true
 }, {
 "m": 610.0,
 "phase": 0,
@@ -68,7 +69,8 @@ curated_timeline = Array[Dictionary]([{
 }, {
 "m": 750.0,
 "phase": 0,
-"surface": "floor"
+"surface": "floor",
+"void_shift": true
 }, {
 "m": 860.0,
 "phase": 1,

@@ -54,7 +54,8 @@ curated_timeline = [{
 }, {
 "m": 290.0,
 "phase": 1,
-"surface": "ceiling"
+"surface": "ceiling",
+"void_shift": true
 }, {
 "m": 420.0,
 "phase": 0,
@@ -70,7 +71,8 @@ curated_timeline = [{
 }, {
 "m": 600.0,
 "phase": 1,
-"surface": "ceiling"
+"surface": "ceiling",
+"void_shift": true
 }, {
 "m": 670.0,
 "phase": 0,
@@ -82,7 +84,8 @@ curated_timeline = [{
 }, {
 "m": 860.0,
 "phase": 0,
-"surface": "floor"
+"surface": "floor",
+"void_shift": true
 }, {
 "m": 920.0,
 "phase": 1,
@@ -94,7 +97,8 @@ curated_timeline = [{
 }, {
 "m": 1130.0,
 "phase": 1,
-"surface": "ceiling"
+"surface": "ceiling",
+"void_shift": true
 }, {
 "m": 1190.0,
 "phase": 0,
@@ -106,7 +110,8 @@ curated_timeline = [{
 }, {
 "m": 1320.0,
 "phase": 0,
-"surface": "floor"
+"surface": "floor",
+"void_shift": true
 }, {
 "m": 1390.0,
 "phase": 1,
@@ -118,7 +123,8 @@ curated_timeline = [{
 }, {
 "m": 1580.0,
 "phase": 1,
-"surface": "ceiling"
+"surface": "ceiling",
+"void_shift": true
 }, {
 "m": 1650.0,
 "phase": 0,
@@ -130,7 +136,8 @@ curated_timeline = [{
 }, {
 "m": 1790.0,
 "phase": 0,
-"surface": "floor"
+"surface": "floor",
+"void_shift": true
 }, {
 "m": 1870.0,
 "phase": 1,

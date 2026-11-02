@@ -54,7 +54,8 @@ curated_timeline = [{
 }, {
 "m": 370.0,
 "phase": 1,
-"surface": "ceiling"
+"surface": "ceiling",
+"void_shift": true
 }, {
 "m": 430.0,
 "phase": 0,
@@ -70,7 +71,8 @@ curated_timeline = [{
 }, {
 "m": 700.0,
 "phase": 1,
-"surface": "ceiling"
+"surface": "ceiling",
+"void_shift": true
 }, {
 "m": 770.0,
 "phase": 0,
@@ -86,7 +88,8 @@ curated_timeline = [{
 }, {
 "m": 1030.0,
 "phase": 1,
-"surface": "ceiling"
+"surface": "ceiling",
+"void_shift": true
 }, {
 "m": 1150.0,
 "phase": 0,

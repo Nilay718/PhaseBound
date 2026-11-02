@@ -157,7 +157,21 @@ func _spawn_curated_hazard(event: Dictionary) -> void:
 	var is_cloaked: bool = bool(event.get("cloaked", false))
 	var reveal_dist: float = float(event.get("reveal_distance", 560.0))
 
-	obstacle.setup(hazard_phase, pulse_interval, pulse_offset, pulse_warning, is_cloaked, reveal_dist)
+	var is_void_shift: bool = bool(event.get("void_shift", false))
+	var void_warn_dist: float = float(event.get("void_warning_dist", 680.0))
+	var void_shift_dist: float = float(event.get("void_shift_dist", 480.0))
+
+	obstacle.setup(
+		hazard_phase,
+		pulse_interval,
+		pulse_offset,
+		pulse_warning,
+		is_cloaked,
+		reveal_dist,
+		is_void_shift,
+		void_warn_dist,
+		void_shift_dist
+	)
 	get_parent().add_child(obstacle)
 
 
