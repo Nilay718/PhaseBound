@@ -1,0 +1,145 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=6 format=3 uid="uid://level_w4_l02_res"]
+
+[ext_resource type="Script" path="res://scripts/resources/level_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_obj_gate"]
+script = ExtResource("1_obj")
+id = "reach_gate"
+description = "Reach the Extraction Gate"
+star_index = 1
+type = 0
+target_value = 0.0
+
+[sub_resource type="Resource" id="Resource_obj_flips"]
+script = ExtResource("1_obj")
+id = "max_flips"
+description = "Complete with 15 or fewer flips"
+star_index = 2
+type = 2
+target_value = 15.0
+
+[sub_resource type="Resource" id="Resource_obj_shards"]
+script = ExtResource("1_obj")
+id = "collect_shards"
+description = "Collect at least 6 Energy Shards"
+star_index = 3
+type = 4
+target_value = 6.0
+
+[resource]
+script = ExtResource("2_data")
+level_id = "w4_l02"
+world_id = 4
+level_number = 2
+title = "POLARITY DRIFT"
+subtitle = "Bifurcated Flux Corridor"
+target_distance = 1250.0
+base_speed = 390.0
+max_speed = 520.0
+par_time = 60.0
+objectives = [SubResource("Resource_obj_gate"), SubResource("Resource_obj_flips"), SubResource("Resource_obj_shards")]
+curated_timeline = [{
+"m": 120.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 180.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 250.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 370.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 430.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 500.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 630.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 700.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 770.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 900.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 960.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 1030.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1150.0,
+"phase": 0,
+"surface": "floor"
+}]
+collectibles_timeline = [{
+"m": 70.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 170.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 290.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"duration": 20.0,
+"m": 410.0,
+"type": "magnet",
+"y": 360.0
+}, {
+"m": 530.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 660.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"id": "core_w4_l02",
+"m": 790.0,
+"type": "core",
+"y": 360.0
+}, {
+"m": 910.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1040.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1180.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}]

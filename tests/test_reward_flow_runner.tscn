@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://c_reward_flow_runner"]
+
+[ext_resource type="Script" path="res://tests/test_reward_flow_audit.gd" id="1_test"]
+
+[node name="TestRunner" type="Node"]
+script = ExtResource("1_test")
+

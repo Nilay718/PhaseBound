@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://capture_mission_hud_01"]
+
+[ext_resource type="Script" path="res://tests/capture_mission_objective_hud.gd" id="1_capt"]
+
+[node name="CaptureMissionHUD" type="Node"]
+script = ExtResource("1_capt")
+

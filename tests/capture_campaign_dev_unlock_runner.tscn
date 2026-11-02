@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://capture_campaign_dev_unlock_runner_01"]
+
+[ext_resource type="Script" path="res://tests/capture_campaign_dev_unlock.gd" id="1_cap"]
+
+[node name="CaptureCampaignDevUnlockRunner" type="Node"]
+script = ExtResource("1_cap")
+

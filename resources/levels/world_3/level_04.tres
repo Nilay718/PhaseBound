@@ -1,0 +1,193 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=6 format=3 uid="uid://level_w3_l04_res"]
+
+[ext_resource type="Script" path="res://scripts/resources/level_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_obj_gate"]
+script = ExtResource("1_obj")
+id = "reach_gate"
+description = "Reach the Extraction Gate"
+star_index = 1
+type = 0
+target_value = 0.0
+
+[sub_resource type="Resource" id="Resource_obj_flips"]
+script = ExtResource("1_obj")
+id = "max_flips"
+description = "Complete with 10 or fewer flips"
+star_index = 2
+type = 2
+target_value = 10.0
+
+[sub_resource type="Resource" id="Resource_obj_shards"]
+script = ExtResource("1_obj")
+id = "collect_shards"
+description = "Collect at least 9 Energy Shards"
+star_index = 3
+type = 4
+target_value = 9.0
+
+[resource]
+script = ExtResource("2_data")
+level_id = "w3_l04"
+world_id = 3
+level_number = 4
+title = "GHOST CIRCUIT"
+subtitle = "Sub-Station Omikron"
+target_distance = 1600.0
+base_speed = 390.0
+max_speed = 580.0
+par_time = 68.0
+objectives = [SubResource("Resource_obj_gate"), SubResource("Resource_obj_flips"), SubResource("Resource_obj_shards")]
+curated_timeline = [{
+"m": 120.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 180.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"cloaked": true,
+"m": 250.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 330.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 450.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 510.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 580.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"cloaked": true,
+"m": 660.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 780.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 840.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 910.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 1000.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"cloaked": true,
+"m": 1120.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 1180.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 1250.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 1340.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1460.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 1520.0,
+"phase": 0,
+"surface": "floor"
+}]
+collectibles_timeline = [{
+"m": 80.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 150.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 290.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 390.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"duration": 12.0,
+"m": 490.0,
+"type": "multiplier",
+"y": 360.0
+}, {
+"m": 590.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"id": "core_w3_l04",
+"m": 700.0,
+"type": "core",
+"y": 360.0
+}, {
+"m": 810.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 920.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1020.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"duration": 6.0,
+"m": 1130.0,
+"type": "chrono",
+"y": 360.0
+}, {
+"m": 1215.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1350.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1450.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1540.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}]

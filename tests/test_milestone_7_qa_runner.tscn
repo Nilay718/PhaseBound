@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_m7_qa_runner_01"]
+
+[ext_resource type="Script" path="res://tests/test_milestone_7_qa.gd" id="1_test"]
+
+[node name="TestMilestone7QARunner" type="Node"]
+script = ExtResource("1_test")

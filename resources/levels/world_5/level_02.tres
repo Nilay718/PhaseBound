@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=6 format=3 uid="uid://level_w5_l02_res"]
+
+[ext_resource type="Script" path="res://scripts/resources/level_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_obj_gate"]
+script = ExtResource("1_obj")
+id = "reach_gate"
+description = "Reach the Extraction Gate"
+star_index = 1
+type = 0
+target_value = 0.0
+
+[sub_resource type="Resource" id="Resource_obj_flips"]
+script = ExtResource("1_obj")
+id = "max_flips"
+description = "Complete with 10 or fewer flips"
+star_index = 2
+type = 2
+target_value = 10.0
+
+[sub_resource type="Resource" id="Resource_obj_shards"]
+script = ExtResource("1_obj")
+id = "collect_shards"
+description = "Collect at least 6 Energy Shards"
+star_index = 3
+type = 4
+target_value = 6.0
+
+[resource]
+script = ExtResource("2_data")
+level_id = "w5_l02"
+world_id = 5
+level_number = 2
+title = "ENERGY CONVERGENCE"
+subtitle = "Polarity Inversion Nexus"
+target_distance = 1300.0
+base_speed = 410.0
+max_speed = 540.0
+par_time = 62.0
+objectives = [SubResource("Resource_obj_gate"), SubResource("Resource_obj_flips"), SubResource("Resource_obj_shards")]
+curated_timeline = [{
+"m": 120.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 230.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 230.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 360.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 470.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 470.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 600.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 670.0,
+"phase": 1,
+"pulse_interval": 2.2,
+"pulse_warning": 0.6,
+"surface": "floor"
+}, {
+"m": 760.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 880.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 950.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 1020.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1150.0,
+"phase": 0,
+"pulse_interval": 2.0,
+"pulse_warning": 0.6,
+"surface": "floor"
+}, {
+"m": 1150.0,
+"phase": 0,
+"pulse_interval": 2.0,
+"pulse_warning": 0.6,
+"surface": "ceiling"
+}]
+collectibles_timeline = [{
+"m": 70.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 180.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 300.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"duration": 20.0,
+"m": 420.0,
+"type": "magnet",
+"y": 360.0
+}, {
+"m": 550.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 680.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"id": "core_w5_l02",
+"m": 810.0,
+"type": "core",
+"y": 360.0
+}, {
+"m": 915.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1070.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1200.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}]

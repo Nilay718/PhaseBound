@@ -1,0 +1,207 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=6 format=3 uid="uid://level_w4_l05_res"]
+
+[ext_resource type="Script" path="res://scripts/resources/level_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_obj_gate"]
+script = ExtResource("1_obj")
+id = "reach_gate"
+description = "Reach the Extraction Gate"
+star_index = 1
+type = 0
+target_value = 0.0
+
+[sub_resource type="Resource" id="Resource_obj_flips"]
+script = ExtResource("1_obj")
+id = "max_flips"
+description = "Complete with 23 or fewer flips"
+star_index = 2
+type = 2
+target_value = 23.0
+
+[sub_resource type="Resource" id="Resource_obj_shards"]
+script = ExtResource("1_obj")
+id = "collect_shards"
+description = "Collect at least 11 Energy Shards"
+star_index = 3
+type = 4
+target_value = 11.0
+
+[resource]
+script = ExtResource("2_data")
+level_id = "w4_l05"
+world_id = 4
+level_number = 5
+title = "SINGULARITY RUN"
+subtitle = "Relativistic Event Conduit"
+target_distance = 1850.0
+base_speed = 420.0
+max_speed = 640.0
+par_time = 74.0
+objectives = [SubResource("Resource_obj_gate"), SubResource("Resource_obj_flips"), SubResource("Resource_obj_shards")]
+curated_timeline = [{
+"m": 110.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 170.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 230.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 290.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 410.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 470.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 530.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 600.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 730.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 790.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 860.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 930.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1060.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 1120.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1190.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 1260.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1390.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 1450.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1520.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 1590.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1670.0,
+"phase": 0,
+"surface": "floor"
+}]
+collectibles_timeline = [{
+"m": 60.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 150.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 250.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"duration": 20.0,
+"m": 360.0,
+"type": "multiplier",
+"y": 360.0
+}, {
+"m": 440.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 600.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 720.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 840.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"id": "core_w4_l05",
+"m": 960.0,
+"type": "core",
+"y": 360.0
+}, {
+"m": 1080.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1160.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1320.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1440.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1560.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1640.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1790.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}]

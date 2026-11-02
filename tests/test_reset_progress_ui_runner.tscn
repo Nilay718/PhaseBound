@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_reset_progress_ui_runner_01"]
+
+[ext_resource type="Script" path="res://tests/test_reset_progress_ui.gd" id="1_test"]
+
+[node name="TestResetProgressUiRunner" type="Node"]
+script = ExtResource("1_test")
+

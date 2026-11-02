@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://shield_pickup_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/collectibles/shield_pickup.gd" id="1_shield"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_shield"]
+radius = 22.0
+
+[node name="ShieldPickup" type="Area2D"]
+process_mode = 1
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_shield")
+
+[node name="CrestAura" type="Polygon2D" parent="."]
+color = Color(0, 0.831373, 1, 0.28)
+polygon = PackedVector2Array(0, -22, 18, -22, 20, -6, 16, 12, 0, 24, -16, 12, -20, -6, -18, -22)
+
+[node name="CrestLeft" type="Polygon2D" parent="."]
+color = Color(0, 0.75, 1, 0.9)
+polygon = PackedVector2Array(0, -18, 0, 20, -14, 8, -16, -6, -14, -18)
+
+[node name="CrestRight" type="Polygon2D" parent="."]
+color = Color(0.2, 0.9, 1, 0.95)
+polygon = PackedVector2Array(0, -18, 14, -18, 16, -6, 14, 8, 0, 20)
+
+[node name="CrestCore" type="Polygon2D" parent="."]
+color = Color(1, 1, 1, 0.98)
+polygon = PackedVector2Array(0, -14, 4, -4, 0, 14, -4, -4)
+
+[node name="HexRing" type="Line2D" parent="."]
+points = PackedVector2Array(0, -26, 22, -13, 22, 13, 0, 26, -22, 13, -22, -13, 0, -26)
+width = 1.5
+default_color = Color(0, 0.85, 1, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_shield")
+
+[node name="CollectParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 18
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.95
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 70.0
+initial_velocity_max = 150.0
+scale_amount_min = 2.5
+scale_amount_max = 5.0
+color = Color(0, 0.831373, 1, 1)

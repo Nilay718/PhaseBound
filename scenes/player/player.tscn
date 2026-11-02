@@ -1,0 +1,185 @@
+[gd_scene load_steps=6 format=3 uid="uid://player_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Shader" path="res://assets/shaders/cyberpunk_runner.gdshader" id="2_runner_shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/runner_run.png" id="3_runner_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(24, 48)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_runner"]
+resource_local_to_scene = true
+shader = ExtResource("2_runner_shader")
+shader_parameter/phase_color = Color(0, 0.831373, 1, 1)
+shader_parameter/armor_color = Color(0.1, 0.13, 0.22, 1)
+shader_parameter/visor_color = Color(1, 1, 1, 0.95)
+shader_parameter/core_color = Color(1, 1, 1, 0.9)
+shader_parameter/accent_color = Color(0, 0.831373, 1, 0)
+shader_parameter/hit_flash = 0.0
+shader_parameter/outline_thickness = 1.0
+shader_parameter/outline_color = Color(0, 0.831373, 1, 0.7)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="TrailParticles" type="CPUParticles2D" parent="."]
+position = Vector2(-8, 20)
+emitting = false
+amount = 14
+lifetime = 0.35
+gravity = Vector2(-220, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color = Color(0, 0.831373, 1, 0.6)
+
+[node name="FlipParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 20
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 180.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color = Color(0, 0.831373, 1, 0.9)
+
+[node name="DeathParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 32
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 240)
+initial_velocity_min = 100.0
+initial_velocity_max = 240.0
+scale_amount_min = 3.0
+scale_amount_max = 5.5
+color = Color(1, 0.25, 0.2, 1)
+
+[node name="ShieldBreakParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 200.0
+scale_amount_min = 2.5
+scale_amount_max = 5.0
+color = Color(0, 0.831373, 1, 1)
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="ShieldBubble" type="Node2D" parent="Visuals"]
+visible = false
+
+[node name="BubbleAura" type="Polygon2D" parent="Visuals/ShieldBubble"]
+color = Color(0, 0.831373, 1, 0.18)
+polygon = PackedVector2Array(0, -32, 16, -28, 28, -16, 32, 0, 28, 16, 16, 28, 0, 32, -16, 28, -28, 16, -32, 0, -28, -16, -16, -28)
+
+[node name="BubbleRing" type="Line2D" parent="Visuals/ShieldBubble"]
+points = PackedVector2Array(0, -32, 16, -28, 28, -16, 32, 0, 28, 16, 16, 28, 0, 32, -16, 28, -28, 16, -32, 0, -28, -16, -16, -28, 0, -32)
+width = 1.5
+default_color = Color(0.3, 0.95, 1, 0.9)
+
+[node name="HexFacet1" type="Polygon2D" parent="Visuals/ShieldBubble"]
+position = Vector2(0, -28)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="HexFacet2" type="Polygon2D" parent="Visuals/ShieldBubble"]
+position = Vector2(0, 28)
+color = Color(1, 1, 1, 0.8)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="MagnetAura" type="Node2D" parent="Visuals"]
+visible = false
+
+[node name="MagnetArcCyan" type="Line2D" parent="Visuals/MagnetAura"]
+points = PackedVector2Array(-20, -16, -26, 0, -20, 16)
+width = 2.2
+default_color = Color(0, 0.831373, 1, 0.85)
+
+[node name="MagnetArcMagenta" type="Line2D" parent="Visuals/MagnetAura"]
+points = PackedVector2Array(20, -16, 26, 0, 20, 16)
+width = 2.2
+default_color = Color(1, 0.16, 0.51, 0.85)
+
+[node name="ChronoAura" type="Node2D" parent="Visuals"]
+visible = false
+
+[node name="ChronoDial" type="Line2D" parent="Visuals/ChronoAura"]
+points = PackedVector2Array(0, -28, 20, -20, 28, 0, 20, 20, 0, 28, -20, 20, -28, 0, -20, -20, 0, -28)
+width = 1.4
+default_color = Color(1, 0.82, 0.2, 0.8)
+
+[node name="MultiplierAura" type="Node2D" parent="Visuals"]
+visible = false
+
+[node name="ChevronUp1" type="Line2D" parent="Visuals/MultiplierAura"]
+points = PackedVector2Array(-14, -16, 0, -28, 14, -16)
+width = 2.0
+default_color = Color(1, 0.88, 0.15, 0.9)
+
+[node name="ChevronUp2" type="Line2D" parent="Visuals/MultiplierAura"]
+points = PackedVector2Array(-10, -9, 0, -18, 10, -9)
+width = 1.6
+default_color = Color(1, 0.98, 0.5, 0.85)
+
+[node name="MultiplierRing" type="Line2D" parent="Visuals/MultiplierAura"]
+points = PackedVector2Array(0, -32, 22, -16, 22, 16, 0, 32, -22, 16, -22, -16, 0, -32)
+width = 1.2
+default_color = Color(1, 0.75, 0.0, 0.6)
+
+[node name="AuraGlow" type="Polygon2D" parent="Visuals"]
+visible = false
+color = Color(0, 0.831373, 1, 0.25)
+polygon = PackedVector2Array(-14, -26, 14, -26, 16, -7, 13, 26, -13, 26, -16, -7)
+
+[node name="RunnerSprite" type="Sprite2D" parent="Visuals"]
+material = SubResource("ShaderMaterial_runner")
+position = Vector2(0, -1.4)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("3_runner_tex")
+
+[node name="Legs" type="Polygon2D" parent="Visuals"]
+visible = false
+color = Color(0.0666667, 0.0823529, 0.156863, 1)
+polygon = PackedVector2Array(-10, 8, 10, 8, 9, 24, 4, 24, 1, 12, -1, 12, -4, 24, -9, 24)
+
+[node name="Body" type="Polygon2D" parent="Visuals"]
+visible = false
+color = Color(0, 0.831373, 1, 1)
+polygon = PackedVector2Array(-12, -8, 12, -8, 9, 14, -9, 14)
+
+[node name="Head" type="Polygon2D" parent="Visuals"]
+visible = false
+color = Color(0.4, 0.901961, 1, 1)
+polygon = PackedVector2Array(-9, -24, 9, -24, 12, -8, -12, -8)
+
+[node name="Visor" type="Polygon2D" parent="Visuals"]
+visible = false
+color = Color(1, 1, 1, 0.95)
+polygon = PackedVector2Array(0, -19, 11, -19, 13, -13, 0, -13)
+
+[node name="CoreGlow" type="Polygon2D" parent="Visuals"]
+visible = false
+color = Color(1, 1, 1, 0.9)
+polygon = PackedVector2Array(-4, -2, 4, -2, 2, 6, -2, 6)
+
+[node name="SkinAccent" type="Polygon2D" parent="Visuals"]
+visible = false
+color = Color(1, 1, 1, 0)

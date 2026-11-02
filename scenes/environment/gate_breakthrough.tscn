@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://gate_breakthrough_effect_01"]
+
+[ext_resource type="Script" path="res://scripts/environment/gate_breakthrough.gd" id="1_breakthrough"]
+
+[node name="GateBreakthrough" type="Node2D"]
+script = ExtResource("1_breakthrough")
+

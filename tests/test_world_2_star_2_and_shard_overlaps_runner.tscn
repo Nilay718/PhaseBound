@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_world_2_star_2_and_shard_overlaps_runner"]
+
+[ext_resource type="Script" path="res://tests/test_world_2_star_2_and_shard_overlaps.gd" id="1_test"]
+
+[node name="TestRunner" type="Node"]
+script = ExtResource("1_test")
+

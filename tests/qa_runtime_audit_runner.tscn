@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://qa_runtime_audit_runner_01"]
+
+[ext_resource type="Script" path="res://tests/qa_runtime_audit.gd" id="1_audit"]
+
+[node name="QARuntimeAuditRunner" type="Node"]
+script = ExtResource("1_audit")
+

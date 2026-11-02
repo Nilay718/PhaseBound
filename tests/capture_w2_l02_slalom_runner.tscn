@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://capture_w2_l02_slalom_runner"]
+
+[ext_resource type="Script" path="res://tests/capture_w2_l02_slalom.gd" id="1_test"]
+
+[node name="CaptureW2L02SlalomRunner" type="Node"]
+script = ExtResource("1_test")
+

@@ -1,0 +1,819 @@
+[gd_scene load_steps=10 format=3 uid="uid://hud_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mission_objective_hud.tscn" id="2_mission_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cycle_overlay"]
+bg_color = Color(0.04, 0.05, 0.09, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.35, 1, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(0.06, 0.08, 0.14, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 12.0
+expand_margin_top = 4.0
+expand_margin_right = 12.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+bg_color = Color(0.06, 0.08, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.83, 1, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+bg_color = Color(0, 0.831373, 1, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.08, 0.1, 0.18, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0, 0.83, 1, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_magenta"]
+bg_color = Color(0.12, 0.08, 0.16, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.16, 0.51, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_magenta_hover"]
+bg_color = Color(1, 0.16, 0.51, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.16, 0.51, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 32
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PhaseBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="PhaseLabel" type="Label" parent="MarginContainer/TopBar/PhaseBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "● BLUE PHASE"
+
+[node name="CycleBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/CycleBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CycleIcon" type="Label" parent="MarginContainer/TopBar/CycleBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.45, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "❖"
+
+[node name="CycleLabel" type="Label" parent="MarginContainer/TopBar/CycleBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "CYCLE 01"
+
+
+[node name="WorldBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/WorldBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WorldIcon" type="Label" parent="MarginContainer/TopBar/WorldBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "◈"
+
+[node name="WorldLabel" type="Label" parent="MarginContainer/TopBar/WorldBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "WORLD 1 | NEON CITY"
+[node name="LevelProgress" type="Control" parent="MarginContainer/TopBar"]
+visible = false
+custom_minimum_size = Vector2(220, 20)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/TopBar/LevelProgress"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+value = 50.0
+show_percentage = false
+
+[node name="ShardBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/ShardBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ShardIcon" type="Label" parent="MarginContainer/TopBar/ShardBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "◆"
+
+[node name="ShardCount" type="Label" parent="MarginContainer/TopBar/ShardBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+
+[node name="CoreBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/CoreBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CoreIcon" type="Label" parent="MarginContainer/TopBar/CoreBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 16
+text = "⬡"
+
+[node name="CoreCount" type="Label" parent="MarginContainer/TopBar/CoreBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "0 / 1"
+
+[node name="ShieldBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/ShieldBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ShieldIcon" type="Label" parent="MarginContainer/TopBar/ShieldBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "🛡"
+
+[node name="ShieldTime" type="Label" parent="MarginContainer/TopBar/ShieldBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "20s"
+
+[node name="MagnetBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/MagnetBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MagnetIcon" type="Label" parent="MarginContainer/TopBar/MagnetBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "🧲"
+
+[node name="MagnetTime" type="Label" parent="MarginContainer/TopBar/MagnetBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "10s"
+
+[node name="ChronoBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/ChronoBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ChronoIcon" type="Label" parent="MarginContainer/TopBar/ChronoBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_font_sizes/font_size = 16
+text = "⏳"
+
+[node name="ChronoTime" type="Label" parent="MarginContainer/TopBar/ChronoBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "6s"
+
+[node name="MultiplierBadge" type="PanelContainer" parent="MarginContainer/TopBar"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/MultiplierBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MultiplierIcon" type="Label" parent="MarginContainer/TopBar/MultiplierBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.1, 1)
+theme_override_font_sizes/font_size = 16
+text = "⚡2X"
+
+[node name="MultiplierTime" type="Label" parent="MarginContainer/TopBar/MultiplierBadge/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "8s"
+
+[node name="Spacer" type="Control" parent="MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "SCORE: 0"
+
+[node name="DistanceLabel" type="Label" parent="MarginContainer/TopBar"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.88, 1, 0.85)
+theme_override_font_sizes/font_size = 18
+text = "DIST: 0 M"
+
+[node name="BestLabel" type="Label" parent="MarginContainer/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 0.85)
+theme_override_font_sizes/font_size = 18
+text = "BEST: 0 PTS"
+
+[node name="PauseButton" type="Button" parent="MarginContainer/TopBar"]
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "❚❚"
+
+[node name="MissionObjectiveHUD" parent="." instance=ExtResource("2_mission_hud")]
+visible = false
+
+[node name="PausePanel" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.07, 0.88)
+
+[node name="VBox" type="VBoxContainer" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -160.0
+offset_right = 180.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "SYSTEM PAUSED"
+horizontal_alignment = 1
+
+[node name="DistanceLabel" type="Label" parent="PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.98, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "DISTANCE SURVIVED: 0 M"
+horizontal_alignment = 1
+
+[node name="ShardsLabel" type="Label" parent="PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "SHARDS COLLECTED: 0"
+horizontal_alignment = 1
+
+[node name="ControlSpacer" type="Control" parent="PausePanel/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="PausePanel/VBox"]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "RESUME RUN"
+
+[node name="RestartButton" type="Button" parent="PausePanel/VBox"]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_magenta")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_magenta_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_magenta_hover")
+text = "RESTART RUN"
+
+[node name="MainMenuButton" type="Button" parent="PausePanel/VBox"]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "MAIN MENU"
+
+[node name="GameOverPanel" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="GameOverPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.07, 0.9)
+
+[node name="VBox" type="VBoxContainer" parent="GameOverPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -170.0
+offset_right = 260.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_font_sizes/font_size = 38
+text = "PHASE COLLAPSE"
+horizontal_alignment = 1
+
+[node name="NewRecordBadge" type="Label" parent="GameOverPanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "★ NEW BEST RECORD! ★"
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "FINAL DISTANCE: 0 M"
+horizontal_alignment = 1
+
+[node name="BestScoreLabel" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "BEST RECORD: 0 M"
+horizontal_alignment = 1
+
+[node name="ShardsLabel" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "SHARDS HARVESTED: 0"
+horizontal_alignment = 1
+
+[node name="CycleSummaryLabel" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.5, 1, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "HIGHEST CYCLE REACHED: CYCLE 01"
+horizontal_alignment = 1
+
+[node name="InstructionLabel" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.72, 0.85, 0.75)
+theme_override_font_sizes/font_size = 15
+text = "Tap screen or press SPACE to restart"
+horizontal_alignment = 1
+
+[node name="ControlSpacer" type="Control" parent="GameOverPanel/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="GameOverPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="RestartButton" type="Button" parent="GameOverPanel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_magenta")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_magenta_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_magenta_hover")
+text = "RESTART RUN"
+
+[node name="MainMenuButton" type="Button" parent="GameOverPanel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "MAIN MENU"
+
+[node name="VictoryPanel" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="VictoryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.08, 0.92)
+
+[node name="VBox" type="VBoxContainer" parent="VictoryPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -210.0
+offset_right = 260.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "MISSION ACCOMPLISHED"
+horizontal_alignment = 1
+
+[node name="StarsLabel" type="Label" parent="VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.2, 1)
+theme_override_font_sizes/font_size = 32
+text = "★ ★ ★"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.82, 0.98, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "THE FRACTURE - Reach Conduit Alpha"
+horizontal_alignment = 1
+
+[node name="ObjectivesBox" type="VBoxContainer" parent="VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MetricsLabel" type="Label" parent="VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.98, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "TIME: 0.0s  |  GRAVITY FLIPS: 0"
+horizontal_alignment = 1
+
+[node name="CollectiblesLabel" type="Label" parent="VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "SHARDS HARVESTED: 0  |  PHASE CORE: SECURED"
+horizontal_alignment = 1
+
+[node name="ControlSpacer" type="Control" parent="VictoryPanel/VBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="VictoryPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="RetryButton" type="Button" parent="VictoryPanel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_magenta")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_magenta_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_magenta_hover")
+text = "RETRY"
+
+[node name="ContinueButton" type="Button" parent="VictoryPanel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "NEXT MISSION"
+
+[node name="MainMenuButton" type="Button" parent="VictoryPanel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "MAIN MENU"
+
+[node name="QuantumDistortion" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.65, 0.2, 0.95, 0.3)
+
+[node name="CycleAnnouncementOverlay" type="Control" parent="."]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DimBackdrop" type="ColorRect" parent="CycleAnnouncementOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.7)
+
+[node name="PanelContainer" type="PanelContainer" parent="CycleAnnouncementOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -140.0
+offset_right = 340.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cycle_overlay")
+
+[node name="VBox" type="VBoxContainer" parent="CycleAnnouncementOverlay/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CycleCompleteLabel" type="Label" parent="CycleAnnouncementOverlay/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "CYCLE 01 COMPLETE"
+horizontal_alignment = 1
+
+[node name="RunnerAckLabel" type="Label" parent="CycleAnnouncementOverlay/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "CONGRATULATIONS, RUNNER"
+horizontal_alignment = 1
+
+[node name="CycleEntryLabel" type="Label" parent="CycleAnnouncementOverlay/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.28, 1)
+theme_override_font_sizes/font_size = 20
+text = "ENTERING CYCLE 02: OVERCHARGE"
+horizontal_alignment = 1
+
+[node name="FeatureSummaryLabel" type="Label" parent="CycleAnnouncementOverlay/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.85, 0.95, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Advanced hazard patterns. Tighter pacing. Greater rewards to chase."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="OverlaySpacer" type="Control" parent="CycleAnnouncementOverlay/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="CycleAnnouncementOverlay/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CycleAnnouncementOverlay/PanelContainer/VBox/ButtonRow"]
+custom_minimum_size = Vector2(180, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "CONTINUE"
+
+[node name="SkipButton" type="Button" parent="CycleAnnouncementOverlay/PanelContainer/VBox/ButtonRow"]
+custom_minimum_size = Vector2(130, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.75, 0.82, 0.95, 0.9)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "SKIP"
+
+[node name="CloseButton" type="Button" parent="CycleAnnouncementOverlay/PanelContainer"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.75, 0.85, 0.95, 0.8)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "✕"
+

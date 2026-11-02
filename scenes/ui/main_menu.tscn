@@ -1,0 +1,867 @@
+[gd_scene load_steps=14 format=3 uid="uid://main_menu_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/environment/parallax_skyline.tscn" id="2_skyline"]
+[ext_resource type="Shader" path="res://assets/shaders/cyberpunk_runner.gdshader" id="3_wardrobe_shader"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/runner_idle.png" id="4_wardrobe_tex"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wardrobe_runner"]
+shader = ExtResource("3_wardrobe_shader")
+shader_parameter/phase_color = Color(0, 0.831373, 1, 1)
+shader_parameter/armor_color = Color(0.1, 0.13, 0.22, 1)
+shader_parameter/visor_color = Color(1, 1, 1, 0.95)
+shader_parameter/core_color = Color(1, 1, 1, 0.9)
+shader_parameter/accent_color = Color(0, 0.831373, 1, 0)
+shader_parameter/hit_flash = 0.0
+shader_parameter/outline_thickness = 1.0
+shader_parameter/outline_color = Color(0, 0.831373, 1, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_window"]
+bg_color = Color(0.05, 0.07, 0.12, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 24.0
+expand_margin_top = 24.0
+expand_margin_right = 24.0
+expand_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_play_normal"]
+bg_color = Color(0.06, 0.12, 0.22, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_play_hover"]
+bg_color = Color(0, 0.83, 1, 0.3)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_magenta"]
+bg_color = Color(0.12, 0.08, 0.18, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.16, 0.51, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_magenta_hover"]
+bg_color = Color(1, 0.16, 0.51, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.16, 0.51, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.08, 0.1, 0.16, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.5, 0.75, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.12, 0.16, 0.26, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.83, 1, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wardrobe_card"]
+bg_color = Color(0.04, 0.06, 0.1, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.83, 1, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="ParallaxSkyline" parent="BackgroundLayer" instance=ExtResource("2_skyline")]
+
+[node name="BackdropTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.55)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -275.0
+offset_right = 220.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.4, 0.6, 0.5)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 56
+text = "PHASEBOUND"
+horizontal_alignment = 1
+
+[node name="TaglineLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_font_sizes/font_size = 18
+text = "RUN BETWEEN REALITIES"
+horizontal_alignment = 1
+
+[node name="BestDistanceLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "★ ALL-TIME BEST: 0 M ★"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="CampaignButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_play_hover")
+text = "CAMPAIGN"
+
+[node name="EndlessButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_magenta")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_magenta_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_magenta_hover")
+text = "ENDLESS RUN"
+
+[node name="WardrobeButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.92, 0.82, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "WARDROBE"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.98, 1)
+theme_override_colors/font_hover_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "SETTINGS"
+
+[node name="AboutButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.98, 1)
+theme_override_colors/font_hover_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "ABOUT"
+
+[node name="BriefingPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="BriefingPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.88)
+
+[node name="Window" type="PanelContainer" parent="BriefingPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -200.0
+offset_right = 280.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_window")
+
+[node name="VBox" type="VBoxContainer" parent="BriefingPanel/Window"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="BriefingPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "OPERATION: THE FRACTURE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="BriefingPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_font_sizes/font_size = 16
+text = "WORLD 1, LEVEL 1: CONDUIT ALPHA"
+horizontal_alignment = 1
+
+[node name="Distance" type="Label" parent="BriefingPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.98, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "TARGET DISTANCE: 500 METERS"
+horizontal_alignment = 1
+
+[node name="ObjectivesTitle" type="Label" parent="BriefingPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "MISSION OBJECTIVES:"
+
+[node name="ObjectivesList" type="Label" parent="BriefingPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.88, 0.98, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "• Reach the Extraction Gate (★)
+• Complete with 4 or fewer flips (★)
+• Finish in under 30 seconds (★)"
+
+[node name="RecordLabel" type="Label" parent="BriefingPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.2, 1)
+theme_override_font_sizes/font_size = 14
+text = "STATUS: NOT YET COMPLETED"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="BriefingPanel/Window/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="BriefingPanel/Window/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="LaunchButton" type="Button" parent="BriefingPanel/Window/VBox/ButtonRow"]
+custom_minimum_size = Vector2(180, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_play_hover")
+text = "LAUNCH MISSION"
+
+[node name="BackButton" type="Button" parent="BriefingPanel/Window/VBox/ButtonRow"]
+custom_minimum_size = Vector2(120, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "BACK"
+
+[node name="SettingsPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.07, 0.85)
+
+[node name="Window" type="PanelContainer" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -180.0
+offset_right = 240.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_window")
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel/Window"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="SettingsPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="BgmRow" type="HBoxContainer" parent="SettingsPanel/Window/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BgmLabel" type="Label" parent="SettingsPanel/Window/VBox/BgmRow"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "MUSIC (BGM)"
+
+[node name="BgmSlider" type="HSlider" parent="SettingsPanel/Window/VBox/BgmRow"]
+custom_minimum_size = Vector2(240, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="BgmValue" type="Label" parent="SettingsPanel/Window/VBox/BgmRow"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "80%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="SettingsPanel/Window/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SfxLabel" type="Label" parent="SettingsPanel/Window/VBox/SfxRow"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "SOUND FX"
+
+[node name="SfxSlider" type="HSlider" parent="SettingsPanel/Window/VBox/SfxRow"]
+custom_minimum_size = Vector2(240, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="SfxValue" type="Label" parent="SettingsPanel/Window/VBox/SfxRow"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "90%"
+horizontal_alignment = 2
+
+[node name="ResetProgressButton" type="Button" parent="SettingsPanel/Window/VBox"]
+custom_minimum_size = Vector2(220, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 0.9)
+theme_override_colors/font_hover_color = Color(1, 0.65, 0.65, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "RESET ALL PROGRESS"
+
+[node name="Spacer" type="Control" parent="SettingsPanel/Window/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="SettingsPanel/Window/VBox"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_play_hover")
+text = "SAVE & CLOSE"
+
+[node name="AboutPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="AboutPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.07, 0.88)
+
+[node name="Window" type="PanelContainer" parent="AboutPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -230.0
+offset_right = 340.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_window")
+
+[node name="VBox" type="VBoxContainer" parent="AboutPanel/Window"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="AboutPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_font_sizes/font_size = 24
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="MechanicsHeader" type="Label" parent="AboutPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "DUAL-PHASE GRAVITY MECHANICS:"
+
+[node name="MechanicsBody" type="Label" parent="AboutPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "• Flip gravity between floor and ceiling (GROUNDED ONLY).
+• Gravity flip automatically reverses your reality phase: BLUE <-> MAGENTA.
+• Same-phase obstacles appear as harmless translucent ghost projections.
+• Opposite-phase hazards are LETHAL and cause instant phase collapse!"
+
+[node name="ControlsHeader" type="Label" parent="AboutPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "CONTROLS:"
+
+[node name="ControlsBody" type="Label" parent="AboutPanel/Window/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "• PC: Press SPACEBAR or LEFT CLICK to flip gravity. Press ESC to pause.
+• MOBILE: TAP ANYWHERE to flip gravity. Tap ❚❚ in top-right to pause."
+
+[node name="Spacer" type="Control" parent="AboutPanel/Window/VBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="AboutPanel/Window/VBox"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_play_hover")
+text = "GOT IT"
+
+[node name="WardrobePanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="WardrobePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.92)
+
+[node name="Window" type="PanelContainer" parent="WardrobePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -290.0
+offset_right = 480.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_window")
+
+[node name="VBox" type="VBoxContainer" parent="WardrobePanel/Window"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderBox" type="VBoxContainer" parent="WardrobePanel/Window/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="WardrobePanel/Window/VBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "WARDROBE // CYBERSUIT PROTOCOLS"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="WardrobePanel/Window/VBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_font_sizes/font_size = 14
+text = "SELECT COSMETIC CHASSIS & HARNESS"
+horizontal_alignment = 1
+
+[node name="ShardBalanceLabel" type="Label" parent="WardrobePanel/Window/VBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.95, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "AVAILABLE BALANCE: 0 ◆ ENERGY SHARDS"
+horizontal_alignment = 1
+
+[node name="ContentRow" type="HBoxContainer" parent="WardrobePanel/Window/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="LeftCol" type="VBoxContainer" parent="WardrobePanel/Window/VBox/ContentRow"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CatalogLabel" type="Label" parent="WardrobePanel/Window/VBox/ContentRow/LeftCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "OPERATIONAL CHASSIS (6)"
+
+[node name="SkinList" type="VBoxContainer" parent="WardrobePanel/Window/VBox/ContentRow/LeftCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="Btn_default" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/LeftCol/SkinList"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Neon Runner [EQUIPPED]"
+alignment = 0
+
+[node name="Btn_reactor" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/LeftCol/SkinList"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Reactor Hazard"
+alignment = 0
+
+[node name="Btn_relic" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/LeftCol/SkinList"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Ancient Drifter"
+alignment = 0
+
+[node name="Btn_void" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/LeftCol/SkinList"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Void Walker"
+alignment = 0
+
+[node name="Btn_core_master" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/LeftCol/SkinList"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Phase Pilot"
+alignment = 0
+
+[node name="Btn_collector" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/LeftCol/SkinList"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Prism Operator"
+alignment = 0
+
+[node name="RightCol" type="VBoxContainer" parent="WardrobePanel/Window/VBox/ContentRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="PreviewCard" type="PanelContainer" parent="WardrobePanel/Window/VBox/ContentRow/RightCol"]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wardrobe_card")
+
+[node name="PreviewCenter" type="CenterContainer" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard"]
+layout_mode = 2
+
+[node name="PreviewControl" type="Control" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter"]
+custom_minimum_size = Vector2(100, 140)
+layout_mode = 2
+
+[node name="PreviewVisuals" type="Node2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl"]
+position = Vector2(50, 75)
+scale = Vector2(2.6, 2.6)
+
+[node name="AuraGlow" type="Polygon2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl/PreviewVisuals"]
+visible = false
+color = Color(0, 0.831373, 1, 0.25)
+polygon = PackedVector2Array(-14, -26, 14, -26, 16, -7, 13, 26, -13, 26, -16, -7)
+
+[node name="PreviewRunnerSprite" type="Sprite2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl/PreviewVisuals"]
+material = SubResource("ShaderMaterial_wardrobe_runner")
+position = Vector2(0, -1.4)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("4_wardrobe_tex")
+
+[node name="Legs" type="Polygon2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl/PreviewVisuals"]
+visible = false
+color = Color(0.067, 0.082, 0.157, 1)
+polygon = PackedVector2Array(-10, 8, 10, 8, 9, 24, 4, 24, 1, 12, -1, 12, -4, 24, -9, 24)
+
+[node name="Body" type="Polygon2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl/PreviewVisuals"]
+visible = false
+color = Color(0, 0.831373, 1, 1)
+polygon = PackedVector2Array(-12, -8, 12, -8, 9, 14, -9, 14)
+
+[node name="Head" type="Polygon2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl/PreviewVisuals"]
+visible = false
+color = Color(0.4, 0.901961, 1, 1)
+polygon = PackedVector2Array(-9, -24, 9, -24, 12, -8, -12, -8)
+
+[node name="Visor" type="Polygon2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl/PreviewVisuals"]
+visible = false
+color = Color(1, 1, 1, 0.95)
+polygon = PackedVector2Array(0, -19, 11, -19, 13, -13, 0, -13)
+
+[node name="CoreGlow" type="Polygon2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl/PreviewVisuals"]
+visible = false
+color = Color(1, 1, 1, 0.9)
+polygon = PackedVector2Array(-4, -2, 4, -2, 2, 6, -2, 6)
+
+[node name="SkinAccent" type="Polygon2D" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/PreviewCard/PreviewCenter/PreviewControl/PreviewVisuals"]
+visible = false
+color = Color(1, 1, 1, 0)
+
+[node name="SkinTitle" type="Label" parent="WardrobePanel/Window/VBox/ContentRow/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "NEON RUNNER"
+
+[node name="SkinSubtitle" type="Label" parent="WardrobePanel/Window/VBox/ContentRow/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_font_sizes/font_size = 14
+text = "Standard Issue Cybersuit"
+
+[node name="SkinDescription" type="Label" parent="WardrobePanel/Window/VBox/ContentRow/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "The original balanced blue/magenta cyberpunk runner tuned for rapid phase transitions."
+autowrap_mode = 2
+
+[node name="UnlockReqLabel" type="Label" parent="WardrobePanel/Window/VBox/ContentRow/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.9, 0.6, 1)
+theme_override_font_sizes/font_size = 13
+text = "STATUS: UNLOCKED"
+
+[node name="ActionRow" type="HBoxContainer" parent="WardrobePanel/Window/VBox/ContentRow/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EquipButton" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/ActionRow"]
+custom_minimum_size = Vector2(170, 44)
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_play_hover")
+text = "EQUIPPED"
+
+[node name="PurchaseButton" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/ActionRow"]
+visible = false
+custom_minimum_size = Vector2(170, 44)
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_play_hover")
+text = "BUY CHASSIS"
+
+[node name="TogglePhaseButton" type="Button" parent="WardrobePanel/Window/VBox/ContentRow/RightCol/ActionRow"]
+custom_minimum_size = Vector2(170, 44)
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_magenta")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_magenta_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_magenta_hover")
+text = "TOGGLE PHASE PREVIEW"
+
+[node name="FooterRow" type="HBoxContainer" parent="WardrobePanel/Window/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="CloseButton" type="Button" parent="WardrobePanel/Window/VBox/FooterRow"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "BACK TO MENU"
+

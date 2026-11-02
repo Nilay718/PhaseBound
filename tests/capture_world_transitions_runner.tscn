@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ckooqtbskxfm4"]
+
+[ext_resource type="Script" path="res://tests/capture_world_transitions.gd" id="1_trans"]
+
+[node name="CaptureTransitionsRunner" type="Node"]
+script = ExtResource("1_trans")

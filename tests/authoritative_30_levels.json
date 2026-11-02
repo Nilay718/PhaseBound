@@ -1,0 +1,5840 @@
+[
+	{
+		"base_speed": 340.0,
+		"collectibles_timeline": [
+			{
+				"m": 60.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 90.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 200.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 230.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 340.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 360.0
+			},
+			{
+				"id": "core_w1_l01",
+				"m": 450.0,
+				"type": "core",
+				"y": 220.0
+			},
+			{
+				"m": 560.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 660.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 140.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 280.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 400.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 510.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 620.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 720.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w1_l01",
+		"level_number": 1,
+		"max_speed": 420.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 6 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 6.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 48 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 48.0,
+				"type": 1
+			}
+		],
+		"par_time": 48.0,
+		"subtitle": "Reach Conduit Alpha",
+		"target_distance": 800.0,
+		"title": "THE FRACTURE",
+		"world_id": 1
+	},
+	{
+		"base_speed": 340.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 310.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 440.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 360.0
+			},
+			{
+				"duration": 20.0,
+				"m": 480.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"id": "core_w1_l02",
+				"m": 560.0,
+				"type": "core",
+				"y": 520.0
+			},
+			{
+				"m": 690.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 820.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 930.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 240.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 380.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 500.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 620.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 750.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 880.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 980.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w1_l02",
+		"level_number": 2,
+		"max_speed": 460.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 8 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 8.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 54 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 54.0,
+				"type": 1
+			}
+		],
+		"par_time": 54.0,
+		"subtitle": "Sub-Sector Beta",
+		"target_distance": 1050.0,
+		"title": "NEON PURSUIT",
+		"world_id": 1
+	},
+	{
+		"base_speed": 360.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 200.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 330.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 440.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 10.0,
+				"m": 500.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 560.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w1_l03",
+				"m": 680.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 800.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1030.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1140.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 130.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 260.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 390.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 490.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 620.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 740.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 870.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 970.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1090.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1180.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w1_l03",
+		"level_number": 3,
+		"max_speed": 500.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 9 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 9.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 58 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 58.0,
+				"type": 1
+			}
+		],
+		"par_time": 58.0,
+		"subtitle": "Coolant Sector Gamma",
+		"target_distance": 1250.0,
+		"title": "CIRCUIT BREACH",
+		"world_id": 1
+	},
+	{
+		"base_speed": 360.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 340.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 480.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 620.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 710.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"id": "core_w1_l04",
+				"m": 800.0,
+				"type": "core",
+				"y": 200.0
+			},
+			{
+				"m": 940.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1100.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1220.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1330.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 250.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 380.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 510.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 640.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 780.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 910.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1030.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1160.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1280.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1380.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w1_l04",
+		"level_number": 4,
+		"max_speed": 540.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 11 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 11.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 64 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 64.0,
+				"type": 1
+			}
+		],
+		"par_time": 64.0,
+		"subtitle": "Auxiliary Trench Delta",
+		"target_distance": 1450.0,
+		"title": "DISTRICT RUNNER",
+		"world_id": 1
+	},
+	{
+		"base_speed": 380.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 220.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 380.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 500.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 6.0,
+				"m": 630.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 720.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w1_l05",
+				"m": 920.0,
+				"type": "core",
+				"y": 500.0
+			},
+			{
+				"m": 1080.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1260.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1420.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1530.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 140.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 270.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 410.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 540.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 680.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 790.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 930.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1070.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1210.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1350.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1470.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1570.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w1_l05",
+		"level_number": 5,
+		"max_speed": 580.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 13 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 13.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 68 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 68.0,
+				"type": 1
+			}
+		],
+		"par_time": 68.0,
+		"subtitle": "Sub-Orbital Conduit Epsilon",
+		"target_distance": 1650.0,
+		"title": "SKYLINE OVERDRIVE",
+		"world_id": 1
+	},
+	{
+		"base_speed": 380.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 220.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 340.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 600.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 8.0,
+				"m": 710.0,
+				"type": "multiplier",
+				"y": 360.0
+			},
+			{
+				"m": 820.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w1_l06",
+				"m": 1050.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 1280.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1480.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1600.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1720.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 130.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 260.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 390.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 520.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 650.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 760.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 890.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 990.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1250.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1390.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1520.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1650.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1760.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1840.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w1_l06",
+		"level_number": 6,
+		"max_speed": 620.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 15 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 15.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 76 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 76.0,
+				"type": 1
+			}
+		],
+		"par_time": 76.0,
+		"subtitle": "Phase Engine Breach",
+		"target_distance": 1900.0,
+		"title": "METROPOLIS APEX",
+		"world_id": 1
+	},
+	{
+		"base_speed": 350.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 300.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 420.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 20.0,
+				"m": 460.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"id": "core_w2_l01",
+				"m": 580.0,
+				"type": "core",
+				"y": 400.0
+			},
+			{
+				"m": 700.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 780.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 870.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 140.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 260.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 390.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 390.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 460.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 580.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 580.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 760.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 840.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w2_l01",
+		"level_number": 1,
+		"max_speed": 440.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 8 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 8.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 50 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 50.0,
+				"type": 1
+			}
+		],
+		"par_time": 50.0,
+		"subtitle": "Intake Manifold Prime",
+		"target_distance": 900.0,
+		"title": "COOLANT ARTERY",
+		"world_id": 2
+	},
+	{
+		"base_speed": 360.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 170.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 280.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 6.0,
+				"m": 400.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 510.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 630.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w2_l02",
+				"m": 750.0,
+				"type": "core",
+				"y": 220.0
+			},
+			{
+				"m": 870.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 990.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1080.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 140.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 260.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 380.0,
+				"phase": 0,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "floor"
+			},
+			{
+				"m": 380.0,
+				"phase": 0,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "ceiling"
+			},
+			{
+				"m": 520.0,
+				"phase": 0,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "floor"
+			},
+			{
+				"m": 520.0,
+				"phase": 1,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "ceiling"
+			},
+			{
+				"m": 548.0,
+				"phase": 1,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "floor"
+			},
+			{
+				"m": 548.0,
+				"phase": 0,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "ceiling"
+			},
+			{
+				"m": 640.0,
+				"phase": 1,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "floor"
+			},
+			{
+				"m": 640.0,
+				"phase": 0,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "ceiling"
+			},
+			{
+				"m": 668.0,
+				"phase": 0,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "floor"
+			},
+			{
+				"m": 668.0,
+				"phase": 1,
+				"pulse_interval": 2.0,
+				"pulse_warning": 0.6,
+				"surface": "ceiling"
+			},
+			{
+				"m": 790.0,
+				"phase": 0,
+				"pulse_interval": 1.8,
+				"pulse_warning": 0.55,
+				"surface": "floor"
+			},
+			{
+				"m": 790.0,
+				"phase": 1,
+				"pulse_interval": 1.8,
+				"pulse_warning": 0.55,
+				"surface": "ceiling"
+			},
+			{
+				"m": 818.0,
+				"phase": 1,
+				"pulse_interval": 1.8,
+				"pulse_warning": 0.55,
+				"surface": "floor"
+			},
+			{
+				"m": 818.0,
+				"phase": 0,
+				"pulse_interval": 1.8,
+				"pulse_warning": 0.55,
+				"surface": "ceiling"
+			},
+			{
+				"m": 960.0,
+				"phase": 1,
+				"pulse_interval": 1.8,
+				"pulse_warning": 0.55,
+				"surface": "floor"
+			},
+			{
+				"m": 960.0,
+				"phase": 1,
+				"pulse_interval": 1.8,
+				"pulse_warning": 0.55,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w2_l02",
+		"level_number": 2,
+		"max_speed": 480.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 7 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 7.0,
+				"type": 2
+			},
+			{
+				"description": "Collect at least 6 Energy Shards",
+				"id": "collect_shards",
+				"star_index": 3,
+				"target_value": 6.0,
+				"type": 4
+			}
+		],
+		"par_time": 56.0,
+		"subtitle": "Coolant Turbine Array",
+		"target_distance": 1150.0,
+		"title": "TURBINE HALL",
+		"world_id": 2
+	},
+	{
+		"base_speed": 370.0,
+		"collectibles_timeline": [
+			{
+				"m": 90.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 310.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 10.0,
+				"m": 430.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 540.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 660.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w2_l03",
+				"m": 780.0,
+				"type": "core",
+				"y": 480.0
+			},
+			{
+				"m": 910.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1030.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1160.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1280.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 140.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 270.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 270.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 400.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 530.0,
+				"phase": 1,
+				"pulse_interval": 1.8,
+				"surface": "floor"
+			},
+			{
+				"m": 530.0,
+				"phase": 1,
+				"pulse_interval": 1.8,
+				"surface": "ceiling"
+			},
+			{
+				"m": 660.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 790.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 790.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 920.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1050.0,
+				"phase": 1,
+				"pulse_interval": 1.8,
+				"surface": "floor"
+			},
+			{
+				"m": 1050.0,
+				"phase": 1,
+				"pulse_interval": 1.8,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1180.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1270.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w2_l03",
+		"level_number": 3,
+		"max_speed": 520.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 12 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 12.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 60 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 60.0,
+				"type": 1
+			}
+		],
+		"par_time": 60.0,
+		"subtitle": "Sub-Chamber Epsilon",
+		"target_distance": 1350.0,
+		"title": "PLASMA CONDENSER",
+		"world_id": 2
+	},
+	{
+		"base_speed": 380.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 290.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 340.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 12.0,
+				"m": 480.0,
+				"type": "multiplier",
+				"y": 360.0
+			},
+			{
+				"m": 590.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w2_l04",
+				"m": 700.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 820.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 930.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 1040.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 1150.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1260.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1380.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1450.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 130.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 250.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 250.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 380.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 500.0,
+				"phase": 1,
+				"pulse_interval": 1.6,
+				"surface": "floor"
+			},
+			{
+				"m": 500.0,
+				"phase": 1,
+				"pulse_interval": 1.6,
+				"surface": "ceiling"
+			},
+			{
+				"m": 630.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 760.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 760.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 890.0,
+				"phase": 1,
+				"pulse_interval": 1.6,
+				"surface": "floor"
+			},
+			{
+				"m": 890.0,
+				"phase": 1,
+				"pulse_interval": 1.6,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1020.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1150.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1150.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1280.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1410.0,
+				"phase": 1,
+				"pulse_interval": 1.6,
+				"surface": "floor"
+			},
+			{
+				"m": 1410.0,
+				"phase": 1,
+				"pulse_interval": 1.6,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1490.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w2_l04",
+		"level_number": 4,
+		"max_speed": 560.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 14 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 14.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 66 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 66.0,
+				"type": 1
+			}
+		],
+		"par_time": 66.0,
+		"subtitle": "Exhaust Trench Zeta",
+		"target_distance": 1550.0,
+		"title": "COOLANT VENTING",
+		"world_id": 2
+	},
+	{
+		"base_speed": 390.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 290.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 6.0,
+				"m": 400.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 500.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 560.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w2_l05",
+				"m": 710.0,
+				"type": "core",
+				"y": 180.0
+			},
+			{
+				"m": 820.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 920.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 10.0,
+				"m": 1030.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 1140.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1250.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1400.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1470.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1530.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1640.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 130.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 250.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 250.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 370.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 490.0,
+				"phase": 1,
+				"pulse_interval": 1.5,
+				"surface": "floor"
+			},
+			{
+				"m": 490.0,
+				"phase": 1,
+				"pulse_interval": 1.5,
+				"surface": "ceiling"
+			},
+			{
+				"m": 610.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 730.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 730.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 850.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 980.0,
+				"phase": 1,
+				"pulse_interval": 1.5,
+				"surface": "floor"
+			},
+			{
+				"m": 980.0,
+				"phase": 1,
+				"pulse_interval": 1.5,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1100.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1220.0,
+				"phase": 0,
+				"pulse_interval": 1.5,
+				"surface": "floor"
+			},
+			{
+				"m": 1220.0,
+				"phase": 0,
+				"pulse_interval": 1.5,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1350.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1470.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1470.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1590.0,
+				"phase": 0,
+				"pulse_interval": 1.4,
+				"surface": "floor"
+			},
+			{
+				"m": 1590.0,
+				"phase": 0,
+				"pulse_interval": 1.4,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1680.0,
+				"phase": 1,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w2_l05",
+		"level_number": 5,
+		"max_speed": 600.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 16 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 16.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 70 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 70.0,
+				"type": 1
+			}
+		],
+		"par_time": 70.0,
+		"subtitle": "Thermal Dynamo Chamber",
+		"target_distance": 1750.0,
+		"title": "OVERDRIVE CORE",
+		"world_id": 2
+	},
+	{
+		"base_speed": 400.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 300.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 20.0,
+				"m": 420.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 530.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 630.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 750.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 12.0,
+				"m": 860.0,
+				"type": "multiplier",
+				"y": 360.0
+			},
+			{
+				"id": "core_w2_l06",
+				"m": 980.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 1090.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1200.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 6.0,
+				"m": 1310.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 1420.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1530.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1640.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1760.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1845.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 130.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 240.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 240.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 360.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 480.0,
+				"phase": 1,
+				"pulse_interval": 1.4,
+				"surface": "floor"
+			},
+			{
+				"m": 480.0,
+				"phase": 1,
+				"pulse_interval": 1.4,
+				"surface": "ceiling"
+			},
+			{
+				"m": 600.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 720.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 720.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 840.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 960.0,
+				"phase": 1,
+				"pulse_interval": 1.4,
+				"surface": "floor"
+			},
+			{
+				"m": 960.0,
+				"phase": 1,
+				"pulse_interval": 1.4,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1080.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1200.0,
+				"phase": 0,
+				"pulse_interval": 1.4,
+				"surface": "floor"
+			},
+			{
+				"m": 1200.0,
+				"phase": 0,
+				"pulse_interval": 1.4,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1320.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1320.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1440.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1560.0,
+				"phase": 0,
+				"pulse_interval": 1.3,
+				"surface": "floor"
+			},
+			{
+				"m": 1560.0,
+				"phase": 0,
+				"pulse_interval": 1.3,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1680.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1800.0,
+				"phase": 1,
+				"pulse_interval": 1.3,
+				"surface": "floor"
+			},
+			{
+				"m": 1800.0,
+				"phase": 1,
+				"pulse_interval": 1.3,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1890.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w2_l06",
+		"level_number": 6,
+		"max_speed": 640.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 18 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 18.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 76 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 76.0,
+				"type": 1
+			}
+		],
+		"par_time": 76.0,
+		"subtitle": "Phase Containment Breach",
+		"target_distance": 1950.0,
+		"title": "REACTOR CRITICAL",
+		"world_id": 2
+	},
+	{
+		"base_speed": 360.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 300.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 420.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 540.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w3_l01",
+				"m": 660.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 780.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 890.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 270.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 390.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 460.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 540.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 670.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 750.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 830.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w3_l01",
+		"level_number": 1,
+		"max_speed": 460.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 6 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 6.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 52 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 52.0,
+				"type": 1
+			}
+		],
+		"par_time": 52.0,
+		"subtitle": "Sub-Terran Access Shaft",
+		"target_distance": 950.0,
+		"title": "BURIED ENTRY",
+		"world_id": 3
+	},
+	{
+		"base_speed": 370.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 290.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 6.0,
+				"m": 340.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 510.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 620.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w3_l02",
+				"m": 730.0,
+				"type": "core",
+				"y": 160.0
+			},
+			{
+				"m": 840.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 950.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1050.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1140.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 280.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 340.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 470.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 560.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"cloaked": true,
+				"m": 680.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 750.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 840.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 960.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1030.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1120.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w3_l02",
+		"level_number": 2,
+		"max_speed": 500.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 8 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 8.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 58 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 58.0,
+				"type": 1
+			}
+		],
+		"par_time": 58.0,
+		"subtitle": "Derelict Metro Line",
+		"target_distance": 1200.0,
+		"title": "COLLAPSED TRANSIT",
+		"world_id": 3
+	},
+	{
+		"base_speed": 380.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 310.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 10.0,
+				"m": 430.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 550.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 680.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w3_l03",
+				"m": 800.0,
+				"type": "core",
+				"y": 520.0
+			},
+			{
+				"m": 920.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1050.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1170.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 1280.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 1360.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 260.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 350.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"cloaked": true,
+				"m": 470.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 540.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 610.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 700.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"cloaked": true,
+				"m": 820.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 890.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 960.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1050.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1180.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1250.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1330.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w3_l03",
+		"level_number": 3,
+		"max_speed": 540.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 8 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 8.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 62 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 62.0,
+				"type": 1
+			}
+		],
+		"par_time": 62.0,
+		"subtitle": "Chemical Drainage Siphon",
+		"target_distance": 1400.0,
+		"title": "TOXIC VEINS",
+		"world_id": 3
+	},
+	{
+		"base_speed": 390.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 150.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 290.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 390.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 12.0,
+				"m": 490.0,
+				"type": "multiplier",
+				"y": 360.0
+			},
+			{
+				"m": 590.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w3_l04",
+				"m": 700.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 810.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 920.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1020.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 6.0,
+				"m": 1130.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 1215.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1350.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1450.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1540.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"cloaked": true,
+				"m": 250.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 330.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 450.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 510.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 580.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"cloaked": true,
+				"m": 660.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 780.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 840.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 910.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1000.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"cloaked": true,
+				"m": 1120.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1180.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1250.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1340.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1460.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1520.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w3_l04",
+		"level_number": 4,
+		"max_speed": 580.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 10 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 10.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 68 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 68.0,
+				"type": 1
+			}
+		],
+		"par_time": 68.0,
+		"subtitle": "Sub-Station Omikron",
+		"target_distance": 1600.0,
+		"title": "GHOST CIRCUIT",
+		"world_id": 3
+	},
+	{
+		"base_speed": 400.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 290.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 20.0,
+				"m": 400.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 500.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 610.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w3_l05",
+				"m": 720.0,
+				"type": "core",
+				"y": 200.0
+			},
+			{
+				"m": 810.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 940.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 10.0,
+				"m": 1050.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 1160.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1270.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1380.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1490.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1600.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1700.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"cloaked": true,
+				"m": 250.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 330.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 450.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 510.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"cloaked": true,
+				"m": 580.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 660.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 780.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 840.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"cloaked": true,
+				"m": 910.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 990.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1110.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1170.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1240.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"cloaked": true,
+				"m": 1320.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1440.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1500.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1570.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1650.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1730.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w3_l05",
+		"level_number": 5,
+		"max_speed": 620.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 12 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 12.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 72 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 72.0,
+				"type": 1
+			}
+		],
+		"par_time": 72.0,
+		"subtitle": "Lower Catacomb Abyss",
+		"target_distance": 1800.0,
+		"title": "FRACTURE DESCENT",
+		"world_id": 3
+	},
+	{
+		"base_speed": 410.0,
+		"collectibles_timeline": [
+			{
+				"m": 80.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 190.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 300.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 420.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 530.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 640.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 760.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 12.0,
+				"m": 870.0,
+				"type": "multiplier",
+				"y": 360.0
+			},
+			{
+				"id": "core_w3_l06",
+				"m": 980.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 1090.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1200.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 6.0,
+				"m": 1310.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 1430.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1540.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1650.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1760.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1860.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1940.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"cloaked": true,
+				"m": 250.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 330.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 450.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 510.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"cloaked": true,
+				"m": 580.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 660.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 780.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 840.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"cloaked": true,
+				"m": 910.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 990.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1110.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1170.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"cloaked": true,
+				"m": 1240.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1320.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1440.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1500.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1570.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"cloaked": true,
+				"m": 1650.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1770.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1830.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1910.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w3_l06",
+		"level_number": 6,
+		"max_speed": 660.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 14 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 14.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 78 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 78.0,
+				"type": 1
+			}
+		],
+		"par_time": 78.0,
+		"subtitle": "Sub-Terran Vault Terminal",
+		"target_distance": 2000.0,
+		"title": "THE LOST CORE",
+		"world_id": 3
+	},
+	{
+		"base_speed": 380.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 310.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 390.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 570.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w4_l01",
+				"m": 700.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 820.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 930.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 250.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 320.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 390.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 540.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 610.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 680.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 750.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 860.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w4_l01",
+		"level_number": 1,
+		"max_speed": 480.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 10 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 10.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 54 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 54.0,
+				"type": 1
+			}
+		],
+		"par_time": 54.0,
+		"subtitle": "Dimensional Ingress Point",
+		"target_distance": 1000.0,
+		"title": "NULL ENTRY",
+		"world_id": 4
+	},
+	{
+		"base_speed": 390.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 170.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 290.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 20.0,
+				"m": 410.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 530.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 660.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w4_l02",
+				"m": 790.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 910.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1040.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1180.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 250.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 370.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 430.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 500.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 630.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 700.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 770.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 900.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 960.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1030.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1150.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w4_l02",
+		"level_number": 2,
+		"max_speed": 520.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 14 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 14.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 60 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 60.0,
+				"type": 1
+			}
+		],
+		"par_time": 60.0,
+		"subtitle": "Bifurcated Flux Corridor",
+		"target_distance": 1250.0,
+		"title": "POLARITY DRIFT",
+		"world_id": 4
+	},
+	{
+		"base_speed": 400.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 160.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 280.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 400.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 520.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 640.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w4_l03",
+				"m": 760.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 880.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1010.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1140.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1270.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1390.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 110.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 170.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 300.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 440.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 510.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 580.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 650.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 780.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 850.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 920.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 990.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1190.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1260.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1340.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w4_l03",
+		"level_number": 3,
+		"max_speed": 560.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 16 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 16.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 64 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 64.0,
+				"type": 1
+			}
+		],
+		"par_time": 64.0,
+		"subtitle": "Spatial Discontinuity Rift",
+		"target_distance": 1450.0,
+		"title": "FRACTURED PATH",
+		"world_id": 4
+	},
+	{
+		"base_speed": 410.0,
+		"collectibles_timeline": [
+			{
+				"m": 60.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 145.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 260.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 370.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 440.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 610.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 730.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w4_l04",
+				"m": 850.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 970.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1060.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1170.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1330.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1450.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1580.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 110.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 170.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 290.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 360.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 490.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 550.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 620.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 690.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 760.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 890.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 950.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1020.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1090.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1220.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1280.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1350.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1420.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1500.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w4_l04",
+		"level_number": 4,
+		"max_speed": 600.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 21 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 21.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 70 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 70.0,
+				"type": 1
+			}
+		],
+		"par_time": 70.0,
+		"subtitle": "Gravitational Decoherence Zone",
+		"target_distance": 1650.0,
+		"title": "COLLAPSE SEQUENCE",
+		"world_id": 4
+	},
+	{
+		"base_speed": 420.0,
+		"collectibles_timeline": [
+			{
+				"m": 60.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 150.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 250.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 360.0,
+				"type": "multiplier",
+				"y": 360.0
+			},
+			{
+				"m": 440.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 600.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 720.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 840.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w4_l05",
+				"m": 960.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 1080.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1160.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1320.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1440.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1560.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1640.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1790.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 110.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 170.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 290.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 410.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 470.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 530.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 600.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 730.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 790.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 860.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 930.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1060.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1120.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1190.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1260.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1390.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1450.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1520.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1590.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1670.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w4_l05",
+		"level_number": 5,
+		"max_speed": 640.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 23 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 23.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 74 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 74.0,
+				"type": 1
+			}
+		],
+		"par_time": 74.0,
+		"subtitle": "Relativistic Event Conduit",
+		"target_distance": 1850.0,
+		"title": "SINGULARITY RUN",
+		"world_id": 4
+	},
+	{
+		"base_speed": 430.0,
+		"collectibles_timeline": [
+			{
+				"m": 60.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 150.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 250.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 420.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 450.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 580.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 700.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 820.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 940.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w4_l06",
+				"m": 1130.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 1165.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1300.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1420.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1540.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1620.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1780.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1900.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 2000.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 110.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 170.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 290.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 420.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 480.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 540.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 600.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 670.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 740.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 860.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 920.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 990.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1130.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1190.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1250.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1320.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1390.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1460.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1580.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1650.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1720.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1790.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1870.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w4_l06",
+		"level_number": 6,
+		"max_speed": 680.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 26 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 26.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 80 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 80.0,
+				"type": 1
+			}
+		],
+		"par_time": 80.0,
+		"subtitle": "Dimensional Perimeter Threshold",
+		"target_distance": 2050.0,
+		"title": "EVENT HORIZON",
+		"world_id": 4
+	},
+	{
+		"base_speed": 400.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 180.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 310.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 440.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 570.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w5_l01",
+				"m": 700.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 830.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 960.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 240.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 240.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 380.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 450.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 530.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 650.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 720.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 790.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 910.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w5_l01",
+		"level_number": 1,
+		"max_speed": 500.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 8 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 8.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 56 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 56.0,
+				"type": 1
+			}
+		],
+		"par_time": 56.0,
+		"subtitle": "Phase Conduit Arterial",
+		"target_distance": 1050.0,
+		"title": "CORE APPROACH",
+		"world_id": 5
+	},
+	{
+		"base_speed": 410.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 180.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 300.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"duration": 20.0,
+				"m": 420.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 550.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 680.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w5_l02",
+				"m": 810.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 915.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1070.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1200.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 360.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 470.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 470.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 600.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 670.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 760.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 880.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 950.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1020.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1150.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1150.0,
+				"phase": 0,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w5_l02",
+		"level_number": 2,
+		"max_speed": 540.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 10 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 10.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 62 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 62.0,
+				"type": 1
+			}
+		],
+		"par_time": 62.0,
+		"subtitle": "Polarity Inversion Nexus",
+		"target_distance": 1300.0,
+		"title": "ENERGY CONVERGENCE",
+		"world_id": 5
+	},
+	{
+		"base_speed": 420.0,
+		"collectibles_timeline": [
+			{
+				"m": 70.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 170.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 290.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 410.0,
+				"type": "chrono",
+				"y": 360.0
+			},
+			{
+				"m": 540.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 670.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w5_l03",
+				"m": 800.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 930.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1060.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1190.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1320.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1440.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 240.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 240.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 380.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 490.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 490.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 620.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 690.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 760.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 880.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 950.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1020.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1090.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1220.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1220.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1350.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1420.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w5_l03",
+		"level_number": 3,
+		"max_speed": 580.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 12 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 12.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 66 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 66.0,
+				"type": 1
+			}
+		],
+		"par_time": 66.0,
+		"subtitle": "Gravitational Shear Sector",
+		"target_distance": 1500.0,
+		"title": "FRACTURED CORE",
+		"world_id": 5
+	},
+	{
+		"base_speed": 430.0,
+		"collectibles_timeline": [
+			{
+				"m": 60.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 160.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 280.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 400.0,
+				"type": "shield",
+				"y": 360.0
+			},
+			{
+				"m": 520.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 640.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 770.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w5_l04",
+				"m": 900.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 1030.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1160.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1290.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1420.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1540.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1640.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 350.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 460.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 460.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 580.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 650.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 730.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 850.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 910.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 980.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1050.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1180.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1180.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1290.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1290.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1420.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1490.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1580.0,
+				"phase": 1,
+				"surface": "ceiling"
+			}
+		],
+		"level_id": "w5_l04",
+		"level_number": 4,
+		"max_speed": 620.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 14 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 14.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 72 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 72.0,
+				"type": 1
+			}
+		],
+		"par_time": 72.0,
+		"subtitle": "Phase Cascade Epicenter",
+		"target_distance": 1700.0,
+		"title": "COLLAPSING REALITY",
+		"world_id": 5
+	},
+	{
+		"base_speed": 440.0,
+		"collectibles_timeline": [
+			{
+				"m": 60.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 160.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 280.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 400.0,
+				"type": "multiplier",
+				"y": 360.0
+			},
+			{
+				"m": 520.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 640.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 760.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 880.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"id": "core_w5_l05",
+				"m": 1000.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 1130.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1235.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1390.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1470.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1590.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1750.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1850.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 230.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 350.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 460.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 460.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 590.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 660.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 730.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 820.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 940.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1010.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1080.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1200.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1270.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1340.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1410.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1530.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1530.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1650.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1650.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1760.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1830.0,
+				"phase": 1,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w5_l05",
+		"level_number": 5,
+		"max_speed": 660.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 16 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 16.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 76 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 76.0,
+				"type": 1
+			}
+		],
+		"par_time": 76.0,
+		"subtitle": "Cathedral Containment Perimeter",
+		"target_distance": 1900.0,
+		"title": "THE LAST THRESHOLD",
+		"world_id": 5
+	},
+	{
+		"base_speed": 450.0,
+		"collectibles_timeline": [
+			{
+				"m": 60.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 160.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 270.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"duration": 20.0,
+				"m": 390.0,
+				"type": "magnet",
+				"y": 360.0
+			},
+			{
+				"m": 510.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 630.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 750.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 880.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1010.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"id": "core_w5_l06",
+				"m": 1140.0,
+				"type": "core",
+				"y": 360.0
+			},
+			{
+				"m": 1270.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1400.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1530.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1660.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 1790.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 1910.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			},
+			{
+				"m": 2030.0,
+				"phase": 0,
+				"type": "shard",
+				"y": 610.0
+			},
+			{
+				"m": 2140.0,
+				"phase": 1,
+				"type": "shard",
+				"y": 110.0
+			}
+		],
+		"curated_timeline": [
+			{
+				"m": 120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 220.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 220.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 340.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 450.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 450.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 580.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 650.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 720.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 800.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 920.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 980.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1050.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1120.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1240.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1240.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1360.0,
+				"phase": 1,
+				"surface": "floor"
+			},
+			{
+				"m": 1360.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1490.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1560.0,
+				"phase": 0,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1640.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1760.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1830.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 1900.0,
+				"phase": 0,
+				"surface": "floor"
+			},
+			{
+				"m": 1970.0,
+				"phase": 1,
+				"surface": "ceiling"
+			},
+			{
+				"m": 2080.0,
+				"phase": 0,
+				"surface": "floor"
+			}
+		],
+		"level_id": "w5_l06",
+		"level_number": 6,
+		"max_speed": 680.0,
+		"objectives": [
+			{
+				"description": "Reach the Extraction Gate",
+				"id": "reach_gate",
+				"star_index": 1,
+				"target_value": 0.0,
+				"type": 0
+			},
+			{
+				"description": "Complete with 18 or fewer flips",
+				"id": "max_flips",
+				"star_index": 2,
+				"target_value": 18.0,
+				"type": 2
+			},
+			{
+				"description": "Finish in under 84 seconds",
+				"id": "time_limit",
+				"star_index": 3,
+				"target_value": 84.0,
+				"type": 1
+			}
+		],
+		"par_time": 84.0,
+		"subtitle": "The Phase Engine Heart",
+		"target_distance": 2200.0,
+		"title": "THE FINAL CONVERGENCE",
+		"world_id": 5
+	}
+]

@@ -1,0 +1,68 @@
+[gd_scene load_steps=3 format=3 uid="uid://extraction_gate_01"]
+
+[ext_resource type="Script" path="res://scripts/environment/extraction_gate.gd" id="1_gate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(80, 640)
+
+[node name="ExtractionGate" type="Area2D"]
+script = ExtResource("1_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="PortalCore" type="ColorRect" parent="."]
+offset_left = -25.0
+offset_top = -320.0
+offset_right = 25.0
+offset_bottom = 320.0
+mouse_filter = 2
+color = Color(0.15, 0.55, 1.0, 0.45)
+
+[node name="CoreGlow" type="ColorRect" parent="."]
+offset_left = -6.0
+offset_top = -320.0
+offset_right = 6.0
+offset_bottom = 320.0
+mouse_filter = 2
+color = Color(0.95, 0.98, 1.0, 0.85)
+
+[node name="PillarBlue" type="Line2D" parent="."]
+points = PackedVector2Array(-35, -320, -35, 320)
+width = 6.0
+default_color = Color(0, 0.831373, 1, 0.9)
+
+[node name="PillarMagenta" type="Line2D" parent="."]
+points = PackedVector2Array(35, -320, 35, 320)
+width = 6.0
+default_color = Color(1, 0.25098, 0.65098, 0.9)
+
+[node name="CapTop" type="ColorRect" parent="."]
+offset_left = -40.0
+offset_top = -320.0
+offset_right = 40.0
+offset_bottom = -305.0
+mouse_filter = 2
+color = Color(0.9, 0.95, 1, 0.95)
+
+[node name="CapBottom" type="ColorRect" parent="."]
+offset_left = -40.0
+offset_top = 305.0
+offset_right = 40.0
+offset_bottom = 320.0
+mouse_filter = 2
+color = Color(0.9, 0.95, 1, 0.95)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 24
+lifetime = 0.8
+emission_shape = 3
+emission_rect_extents = Vector2(20, 300)
+direction = Vector2(-1, 0)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.4, 0.85, 1, 0.7)

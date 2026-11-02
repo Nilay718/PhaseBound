@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://chrono_pickup_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/collectibles/chrono_pickup.gd" id="1_chrono"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_chrono"]
+radius = 22.0
+
+[node name="ChronoPickup" type="Area2D"]
+process_mode = 1
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_chrono")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_chrono")
+
+[node name="Aura" type="Polygon2D" parent="."]
+color = Color(1, 0.75, 0.2, 0.18)
+polygon = PackedVector2Array(0, -22, 16, -16, 22, 0, 16, 16, 0, 22, -16, 16, -22, 0, -16, -16)
+
+[node name="DialOuter" type="Line2D" parent="."]
+points = PackedVector2Array(0, -20, 14, -14, 20, 0, 14, 14, 0, 20, -14, 14, -20, 0, -14, -14, 0, -20)
+width = 1.8
+default_color = Color(1, 0.82, 0.25, 0.85)
+
+[node name="DialInner" type="Line2D" parent="."]
+points = PackedVector2Array(0, -12, 12, 0, 0, 12, -12, 0, 0, -12)
+width = 1.4
+default_color = Color(0.2, 0.9, 1, 0.75)
+
+[node name="CoreGem" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.6, 0.95)
+polygon = PackedVector2Array(0, -6, 6, 0, 0, 6, -6, 0)
+
+[node name="CollectParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 22
+lifetime = 0.38
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 180.0
+scale_amount_min = 2.0
+scale_amount_max = 4.5
+color = Color(1, 0.84, 0.3, 1)

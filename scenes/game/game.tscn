@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bgm4el3xt0xj"]
+
+[ext_resource type="Script" uid="uid://cgvjnj2x2j5j5" path="res://scripts/game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/environment/parallax_skyline.tscn" id="2_skyline"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://mahx4v0pqagc" path="res://scripts/obstacles/obstacle_spawner.gd" id="4_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boundary"]
+size = Vector2(3200, 80)
+
+[node name="Game" type="Node2D" unique_id=927029087]
+script = ExtResource("1_game")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=538633032]
+layer = -10
+
+[node name="ParallaxSkyline" parent="Background" unique_id=554709705 instance=ExtResource("2_skyline")]
+
+[node name="Boundaries" type="Node2D" parent="." unique_id=1260337559]
+
+[node name="Ceiling" type="StaticBody2D" parent="Boundaries" unique_id=1556907390]
+position = Vector2(640, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/Ceiling" unique_id=2135824307]
+shape = SubResource("RectangleShape2D_boundary")
+
+[node name="Fill" type="ColorRect" parent="Boundaries/Ceiling" unique_id=1541814766]
+offset_left = -1600.0
+offset_top = -60.0
+offset_right = 1600.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.0392157, 0.0470588, 0.0784314, 1)
+
+[node name="PanelBevel" type="ColorRect" parent="Boundaries/Ceiling" unique_id=1114392462]
+offset_left = -1600.0
+offset_top = 22.0
+offset_right = 1600.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.117647, 0.137255, 0.227451, 0.8)
+
+[node name="OuterHalo" type="ColorRect" parent="Boundaries/Ceiling" unique_id=622650871]
+offset_left = -1600.0
+offset_top = 38.0
+offset_right = 1600.0
+offset_bottom = 58.0
+mouse_filter = 2
+color = Color(1, 0.25098, 0.65098, 0.04)
+
+[node name="EdgeGlow" type="ColorRect" parent="Boundaries/Ceiling" unique_id=156317632]
+offset_left = -1600.0
+offset_top = 34.0
+offset_right = 1600.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(1, 0.25098, 0.65098, 1)
+
+[node name="CoreBeam" type="ColorRect" parent="Boundaries/Ceiling" unique_id=313098747]
+offset_left = -1600.0
+offset_top = 38.0
+offset_right = 1600.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(1, 0.901961, 0.960784, 0.85)
+
+[node name="Floor" type="StaticBody2D" parent="Boundaries" unique_id=1993236525]
+position = Vector2(640, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/Floor" unique_id=1107194750]
+shape = SubResource("RectangleShape2D_boundary")
+
+[node name="Fill" type="ColorRect" parent="Boundaries/Floor" unique_id=1377562604]
+offset_left = -1600.0
+offset_top = -40.0
+offset_right = 1600.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.0392157, 0.0470588, 0.0784314, 1)
+
+[node name="PanelBevel" type="ColorRect" parent="Boundaries/Floor" unique_id=407586146]
+offset_left = -1600.0
+offset_top = -24.0
+offset_right = 1600.0
+offset_bottom = -22.0
+mouse_filter = 2
+color = Color(0.117647, 0.137255, 0.227451, 0.8)
+
+[node name="OuterHalo" type="ColorRect" parent="Boundaries/Floor" unique_id=1167911884]
+offset_left = -1600.0
+offset_top = -58.0
+offset_right = 1600.0
+offset_bottom = -38.0
+mouse_filter = 2
+color = Color(0, 0.831373, 1, 0.22)
+
+[node name="EdgeGlow" type="ColorRect" parent="Boundaries/Floor" unique_id=1891528956]
+offset_left = -1600.0
+offset_top = -40.0
+offset_right = 1600.0
+offset_bottom = -34.0
+mouse_filter = 2
+color = Color(0, 0.831373, 1, 1)
+
+[node name="CoreBeam" type="ColorRect" parent="Boundaries/Floor" unique_id=1562647567]
+offset_left = -1600.0
+offset_top = -40.0
+offset_right = 1600.0
+offset_bottom = -38.0
+mouse_filter = 2
+color = Color(0.901961, 0.980392, 1, 0.85)
+
+[node name="Player" parent="." unique_id=1046585186 instance=ExtResource("3_player")]
+position = Vector2(220, 656)
+
+[node name="ObstacleSpawner" type="Node" parent="." unique_id=445265973]
+script = ExtResource("4_spawner")
+
+[node name="HUD" parent="." unique_id=1730884068 instance=ExtResource("5_hud")]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_environment_w4_w5_runner"]
+
+[ext_resource type="Script" path="res://tests/test_environment_submilestone_5_3.gd" id="1_test"]
+
+[node name="TestEnvironmentSubMilestone53Runner" type="Node"]
+script = ExtResource("1_test")

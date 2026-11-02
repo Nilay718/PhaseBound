@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WorldThemeData" load_steps=2 format=3 uid="uid://theme_world_1_neon_city_01"]
+
+[ext_resource type="Script" path="res://scripts/resources/world_theme_data.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+world_id = 1
+world_name = "NEON CITY"
+subtitle = "A sprawling futuristic metropolis of light, technology and contrasts"
+sky_top_color = Color(0.024, 0.027, 0.047, 1)
+sky_bottom_color = Color(0.055, 0.063, 0.118, 1)
+horizon_glow_color = Color(0.12, 0.15, 0.28, 0.2)
+ambient_haze_blue = Color(0, 0.83, 1, 0.12)
+ambient_haze_magenta = Color(1, 0.16, 0.51, 0.12)
+far_silhouette_color = Color(0.047, 0.055, 0.098, 1)
+far_accent_color = Color(0.075, 0.086, 0.15, 1)
+mid_building_color = Color(0.078, 0.09, 0.157, 1)
+mid_edge_color = Color(0.12, 0.14, 0.24, 0.8)
+far_parallax_speed = 0.08
+mid_parallax_speed = 0.22
+near_parallax_speed = 0.45
+has_holographic_billboards = true
+billboard_texts = ["PHASE FORWARD", "TWO REALITIES ONE YOU"]
+has_transit_drones = true
+drone_speed_multiplier = 0.5
+has_skyway_bridges = true
+has_moon = true
+moon_color = Color(0.35, 0.85, 1, 0.45)
+has_ambient_particles = true
+particle_amount = 16
+particle_color = Color(0.3, 0.85, 1, 0.4)

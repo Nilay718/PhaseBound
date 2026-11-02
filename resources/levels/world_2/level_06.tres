@@ -1,0 +1,234 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=6 format=3 uid="uid://level_w2_l06_res"]
+
+[ext_resource type="Script" path="res://scripts/resources/level_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_obj_gate"]
+script = ExtResource("1_obj")
+id = "reach_gate"
+description = "Reach the Extraction Gate"
+star_index = 1
+type = 0
+target_value = 0.0
+
+[sub_resource type="Resource" id="Resource_obj_flips"]
+script = ExtResource("1_obj")
+id = "max_flips"
+description = "Complete with 10 or fewer flips"
+star_index = 2
+type = 2
+target_value = 10.0
+
+[sub_resource type="Resource" id="Resource_obj_shards"]
+script = ExtResource("1_obj")
+id = "collect_shards"
+description = "Collect at least 10 Energy Shards"
+star_index = 3
+type = 4
+target_value = 10.0
+
+[resource]
+script = ExtResource("2_data")
+level_id = "w2_l06"
+world_id = 2
+level_number = 6
+title = "REACTOR CRITICAL"
+subtitle = "Phase Containment Breach"
+target_distance = 1950.0
+base_speed = 400.0
+max_speed = 640.0
+par_time = 76.0
+objectives = [SubResource("Resource_obj_gate"), SubResource("Resource_obj_flips"), SubResource("Resource_obj_shards")]
+curated_timeline = [{
+"m": 130.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 240.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 240.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 360.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 480.0,
+"phase": 1,
+"pulse_interval": 1.4,
+"surface": "floor"
+}, {
+"m": 480.0,
+"phase": 1,
+"pulse_interval": 1.4,
+"surface": "ceiling"
+}, {
+"m": 600.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 720.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 720.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 840.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 960.0,
+"phase": 1,
+"pulse_interval": 1.4,
+"surface": "floor"
+}, {
+"m": 960.0,
+"phase": 1,
+"pulse_interval": 1.4,
+"surface": "ceiling"
+}, {
+"m": 1080.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 1200.0,
+"phase": 0,
+"pulse_interval": 1.4,
+"surface": "floor"
+}, {
+"m": 1200.0,
+"phase": 0,
+"pulse_interval": 1.4,
+"surface": "ceiling"
+}, {
+"m": 1320.0,
+"phase": 1,
+"surface": "floor"
+}, {
+"m": 1320.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1440.0,
+"phase": 0,
+"surface": "ceiling"
+}, {
+"m": 1560.0,
+"phase": 0,
+"pulse_interval": 1.3,
+"surface": "floor"
+}, {
+"m": 1560.0,
+"phase": 0,
+"pulse_interval": 1.3,
+"surface": "ceiling"
+}, {
+"m": 1680.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 1800.0,
+"phase": 1,
+"pulse_interval": 1.3,
+"surface": "floor"
+}, {
+"m": 1800.0,
+"phase": 1,
+"pulse_interval": 1.3,
+"surface": "ceiling"
+}, {
+"m": 1890.0,
+"phase": 0,
+"surface": "floor"
+}]
+collectibles_timeline = [{
+"m": 80.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 190.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 300.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"duration": 20.0,
+"m": 420.0,
+"type": "shield",
+"y": 360.0
+}, {
+"m": 530.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 630.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 750.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"duration": 12.0,
+"m": 860.0,
+"type": "multiplier",
+"y": 360.0
+}, {
+"id": "core_w2_l06",
+"m": 980.0,
+"type": "core",
+"y": 360.0
+}, {
+"m": 1090.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1170.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"duration": 6.0,
+"m": 1310.0,
+"type": "chrono",
+"y": 360.0
+}, {
+"m": 1420.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1530.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1640.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 1760.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 1845.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}]

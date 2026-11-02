@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="WorldThemeData" load_steps=2 format=3 uid="uid://theme_world_5_core_chamber_05"]
+
+[ext_resource type="Script" path="res://scripts/resources/world_theme_data.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+world_id = 5
+world_name = "CORE CHAMBER"
+subtitle = "The heart of the Phase Engine. Where everything converges"
+sky_top_color = Color(0.015, 0.018, 0.03, 1)
+sky_bottom_color = Color(0.04, 0.02, 0.06, 1)
+horizon_glow_color = Color(0.28, 0.12, 0.35, 0.3)
+ambient_haze_blue = Color(0, 0.9, 1, 0.15)
+ambient_haze_magenta = Color(1, 0.1, 0.6, 0.15)
+far_silhouette_color = Color(0.03, 0.035, 0.055, 1)
+far_accent_color = Color(0.06, 0.07, 0.11, 1)
+mid_building_color = Color(0.05, 0.055, 0.08, 1)
+mid_edge_color = Color(0.18, 0.16, 0.26, 0.85)
+far_parallax_speed = 0.06
+mid_parallax_speed = 0.18
+near_parallax_speed = 0.38
+has_holographic_billboards = false
+billboard_texts = []
+has_transit_drones = false
+drone_speed_multiplier = 0.3
+has_skyway_bridges = false
+has_moon = false
+moon_color = Color(0.9, 0.4, 1, 0.4)
+accent_plasma_color = Color(1, 0.1, 0.6, 0.95)
+secondary_accent_color = Color(0, 0.9, 1, 0.95)
+has_reactor_columns = false
+has_conduit_pipes = false
+has_steam_vents = false
+has_broken_portal_ring = false
+has_ruined_arches = false
+has_electrical_arcs = false
+has_phase_fractures = false
+has_cosmic_vortex = false
+has_floating_islands = false
+has_energy_beams = false
+has_starfield = false
+has_phase_engine_core = true
+has_containment_rings = true
+has_cathedral_pillars = true
+has_converging_conduits = true
+has_ambient_particles = true
+particle_amount = 24
+particle_color = Color(0.8, 0.4, 1, 0.4)
+particle_direction = Vector2(-1, 0)
+particle_gravity = Vector2(0, 0)
+particle_initial_velocity_min = 15.0
+particle_initial_velocity_max = 40.0
+particle_spread = 25.0

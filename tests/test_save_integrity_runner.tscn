@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_save_integrity_runner_01"]
+
+[ext_resource type="Script" path="res://tests/test_save_integrity.gd" id="1_test"]
+
+[node name="TestSaveIntegrityRunner" type="Node"]
+script = ExtResource("1_test")
+

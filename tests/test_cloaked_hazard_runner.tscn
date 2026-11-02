@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_cloaked_hazard_runner"]
+
+[ext_resource type="Script" path="res://tests/test_cloaked_hazard.gd" id="1_test"]
+
+[node name="TestCloakedHazardRunner" type="Node"]
+script = ExtResource("1_test")
+

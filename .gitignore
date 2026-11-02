@@ -1,0 +1,43 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-generated translations
+*.translation
+
+# Mono / .NET
+.mono/
+[Bb]in/
+[Oo]bj/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Exported binaries and packages
+*.apk
+*.aab
+*.exe
+*.zip
+*.pck
+
+# Keystores, signing keys, and secrets
+*.keystore
+*.jks
+*.key
+*.pem
+*.secret
+
+# User save files and test artifacts
+*.save
+*.bak
+*.tmp
+*.corrupt*
+*.log
+
+# Root test capture screenshots
+/*.png
+/*.png.import

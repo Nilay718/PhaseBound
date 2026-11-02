@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="WorldThemeData" load_steps=2 format=3 uid="uid://theme_world_2_reactor_zone_02"]
+
+[ext_resource type="Script" path="res://scripts/resources/world_theme_data.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+world_id = 2
+world_name = "REACTOR ZONE"
+subtitle = "Industrial complexes powered by unstable phase energy"
+sky_top_color = Color(0.02, 0.025, 0.035, 1)
+sky_bottom_color = Color(0.065, 0.045, 0.035, 1)
+horizon_glow_color = Color(0.35, 0.14, 0.02, 0.28)
+ambient_haze_blue = Color(0, 0.85, 1, 0.14)
+ambient_haze_magenta = Color(1, 0.25, 0.1, 0.16)
+far_silhouette_color = Color(0.04, 0.048, 0.065, 1)
+far_accent_color = Color(0.08, 0.09, 0.12, 1)
+mid_building_color = Color(0.065, 0.075, 0.095, 1)
+mid_edge_color = Color(0.2, 0.16, 0.12, 0.85)
+far_parallax_speed = 0.07
+mid_parallax_speed = 0.2
+near_parallax_speed = 0.42
+has_holographic_billboards = false
+billboard_texts = []
+has_transit_drones = true
+drone_speed_multiplier = 0.4
+has_skyway_bridges = true
+has_moon = false
+moon_color = Color(1, 0.5, 0.2, 0.3)
+accent_plasma_color = Color(1, 0.45, 0, 0.9)
+secondary_accent_color = Color(0, 0.85, 1, 0.85)
+has_reactor_columns = true
+has_conduit_pipes = true
+has_steam_vents = true
+has_broken_portal_ring = false
+has_ruined_arches = false
+has_electrical_arcs = true
+has_phase_fractures = false
+has_ambient_particles = true
+particle_amount = 22
+particle_color = Color(0.9, 0.65, 0.45, 0.22)
+particle_direction = Vector2(0.1, -1)
+particle_gravity = Vector2(0, -28)
+particle_initial_velocity_min = 25.0
+particle_initial_velocity_max = 55.0
+particle_spread = 20.0

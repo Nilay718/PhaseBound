@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://chubj1wwgjidj"]
+
+[ext_resource type="Script" uid="uid://cysgs0w836n8l" path="res://scripts/resources/level_objective.gd" id="1_obj"]
+[ext_resource type="Script" uid="uid://b1srh7pbohbnf" path="res://scripts/resources/level_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Resource_obj_gate"]
+script = ExtResource("1_obj")
+
+[sub_resource type="Resource" id="Resource_obj_flips"]
+script = ExtResource("1_obj")
+id = "max_flips"
+description = "Complete with 12 or fewer flips"
+star_index = 2
+type = 2
+target_value = 12.0
+
+[sub_resource type="Resource" id="Resource_obj_shards"]
+script = ExtResource("1_obj")
+id = "collect_shards"
+description = "Collect at least 5 Energy Shards"
+star_index = 3
+type = 4
+target_value = 5.0
+
+[resource]
+script = ExtResource("2_data")
+level_id = "w4_l01"
+world_id = 4
+title = "NULL ENTRY"
+subtitle = "Dimensional Ingress Point"
+target_distance = 1000.0
+base_speed = 380.0
+max_speed = 480.0
+par_time = 54.0
+objectives = Array[ExtResource("1_obj")]([SubResource("Resource_obj_gate"), SubResource("Resource_obj_flips"), SubResource("Resource_obj_shards")])
+curated_timeline = Array[Dictionary]([{
+"m": 120.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 180.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 250.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 320.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 390.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 540.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 610.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 680.0,
+"phase": 1,
+"surface": "ceiling"
+}, {
+"m": 750.0,
+"phase": 0,
+"surface": "floor"
+}, {
+"m": 860.0,
+"phase": 1,
+"surface": "ceiling"
+}])
+collectibles_timeline = Array[Dictionary]([{
+"m": 70.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 150.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"m": 310.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"duration": 20.0,
+"m": 390.0,
+"type": "shield",
+"y": 360.0
+}, {
+"m": 570.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}, {
+"id": "core_w4_l01",
+"m": 700.0,
+"type": "core",
+"y": 360.0
+}, {
+"m": 820.0,
+"phase": 0,
+"type": "shard",
+"y": 610.0
+}, {
+"m": 930.0,
+"phase": 1,
+"type": "shard",
+"y": 110.0
+}])

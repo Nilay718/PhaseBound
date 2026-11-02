@@ -1,0 +1,87 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6y7parallax_skyline"]
+
+[ext_resource type="Script" path="res://scripts/environment/parallax_skyline.gd" id="1_skyline"]
+
+[node name="ParallaxSkyline" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_skyline")
+
+[node name="SkyBackground" type="ColorRect" parent="."]
+offset_left = -600.0
+offset_right = 2600.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.024, 0.027, 0.047, 1)
+
+[node name="MidlineVignette" type="ColorRect" parent="."]
+offset_left = -600.0
+offset_top = 359.0
+offset_right = 2600.0
+offset_bottom = 361.0
+mouse_filter = 2
+color = Color(0.18, 0.22, 0.35, 0.15)
+
+[node name="CyberMoon" type="Node2D" parent="."]
+position = Vector2(940, 240)
+
+[node name="MoonDisc" type="Polygon2D" parent="CyberMoon"]
+color = Color(0.0784314, 0.0980392, 0.180392, 0.35)
+polygon = PackedVector2Array(0, -60, 23, -55, 42, -42, 55, -23, 60, 0, 55, 23, 42, 42, 23, 55, 0, 60, -23, 55, -42, 42, -55, 23, -60, 0, -55, -23, -42, -42, -23, -55)
+
+[node name="MoonRing" type="Line2D" parent="CyberMoon"]
+points = PackedVector2Array(0, -60, 23, -55, 42, -42, 55, -23, 60, 0, 55, 23, 42, 42, 23, 55, 0, 60, -23, 55, -42, 42, -55, 23, -60, 0, -55, -23, -42, -42, -23, -55, 0, -60)
+width = 2.0
+default_color = Color(0.35, 0.85, 1, 0.45)
+
+[node name="MoonInnerRing" type="Line2D" parent="CyberMoon"]
+points = PackedVector2Array(0, -45, 17, -41, 31, -31, 41, -17, 45, 0, 41, 17, 31, 31, 17, 41, 0, 45, -17, 41, -31, 31, -41, 17, -45, 0, -41, -17, -31, -31, -17, -41, 0, -45)
+width = 1.0
+default_color = Color(1, 0.4, 0.7, 0.25)
+
+[node name="FarSkyline" type="Node2D" parent="."]
+
+[node name="ChunkA" type="Node2D" parent="FarSkyline"]
+
+[node name="ChunkB" type="Node2D" parent="FarSkyline"]
+position = Vector2(1920, 0)
+
+[node name="MidSkyline" type="Node2D" parent="."]
+
+[node name="ChunkA" type="Node2D" parent="MidSkyline"]
+
+[node name="ChunkB" type="Node2D" parent="MidSkyline"]
+position = Vector2(1920, 0)
+
+[node name="NearTransitLayer" type="Node2D" parent="."]
+
+[node name="PhaseAtmosphere" type="Node2D" parent="."]
+
+[node name="CeilingAmbient" type="ColorRect" parent="PhaseAtmosphere"]
+offset_left = -600.0
+offset_top = 40.0
+offset_right = 2600.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(1, 0.25098, 0.65098, 0.03)
+
+[node name="FloorAmbient" type="ColorRect" parent="PhaseAtmosphere"]
+offset_left = -600.0
+offset_top = 520.0
+offset_right = 2600.0
+offset_bottom = 680.0
+mouse_filter = 2
+color = Color(0, 0.831373, 1, 0.12)
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="."]
+position = Vector2(640, 360)
+amount = 16
+lifetime = 4.0
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(800, 320)
+gravity = Vector2(-20, 8)
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+color = Color(0.3, 0.85, 1, 0.35)

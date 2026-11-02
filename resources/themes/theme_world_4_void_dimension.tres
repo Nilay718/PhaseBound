@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="WorldThemeData" load_steps=2 format=3 uid="uid://theme_world_4_void_dimension_04"]
+
+[ext_resource type="Script" path="res://scripts/resources/world_theme_data.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+world_id = 4
+world_name = "VOID DIMENSION"
+subtitle = "A surreal realm where reality unravels and gravity loses meaning"
+sky_top_color = Color(0.008, 0.012, 0.025, 1)
+sky_bottom_color = Color(0.03, 0.015, 0.065, 1)
+horizon_glow_color = Color(0.18, 0.08, 0.32, 0.25)
+ambient_haze_blue = Color(0, 0.85, 1, 0.12)
+ambient_haze_magenta = Color(0.85, 0.15, 0.95, 0.14)
+far_silhouette_color = Color(0.02, 0.025, 0.045, 1)
+far_accent_color = Color(0.05, 0.04, 0.09, 1)
+mid_building_color = Color(0.04, 0.045, 0.075, 1)
+mid_edge_color = Color(0.15, 0.12, 0.25, 0.85)
+far_parallax_speed = 0.05
+mid_parallax_speed = 0.16
+near_parallax_speed = 0.35
+has_holographic_billboards = false
+billboard_texts = []
+has_transit_drones = false
+drone_speed_multiplier = 0.3
+has_skyway_bridges = false
+has_moon = false
+moon_color = Color(0.8, 0.3, 1, 0.4)
+accent_plasma_color = Color(0.8, 0.18, 1, 0.9)
+secondary_accent_color = Color(0, 0.85, 1, 0.85)
+has_reactor_columns = false
+has_conduit_pipes = false
+has_steam_vents = false
+has_broken_portal_ring = false
+has_ruined_arches = false
+has_electrical_arcs = false
+has_phase_fractures = false
+has_cosmic_vortex = true
+has_floating_islands = true
+has_energy_beams = true
+has_starfield = true
+has_phase_engine_core = false
+has_containment_rings = false
+has_cathedral_pillars = false
+has_converging_conduits = false
+has_ambient_particles = true
+particle_amount = 20
+particle_color = Color(0.5, 0.8, 1, 0.35)
+particle_direction = Vector2(-0.7, -0.3)
+particle_gravity = Vector2(0, 0)
+particle_initial_velocity_min = 10.0
+particle_initial_velocity_max = 25.0
+particle_spread = 40.0

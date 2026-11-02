@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3 uid="uid://obstacle_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/obstacles/obstacle.gd" id="1_obstacle"]
+
+[node name="Obstacle" type="Area2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_obstacle")
+
+[node name="OuterAura" type="Polygon2D" parent="."]
+color = Color(0, 0.831373, 1, 0.28)
+polygon = PackedVector2Array(0, -34, 19, 31, -19, 31)
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0, 0.831373, 1, 1)
+polygon = PackedVector2Array(0, -30, 16, 30, -16, 30)
+
+[node name="InnerGlow" type="Polygon2D" parent="."]
+color = Color(0.65, 0.95, 1, 0.95)
+polygon = PackedVector2Array(0, -22, 8, 25, -8, 25)
+
+[node name="CoreSpine" type="Line2D" parent="."]
+points = PackedVector2Array(0, -24, 0, 26)
+width = 2.0
+default_color = Color(1, 1, 1, 0.9)
+
+[node name="PylonBase" type="Polygon2D" parent="."]
+color = Color(0.0470588, 0.0588235, 0.0980392, 1)
+polygon = PackedVector2Array(-18, 24, 18, 24, 20, 30, -20, 30)
+
+[node name="BaseGlow" type="Polygon2D" parent="."]
+color = Color(0, 0.831373, 1, 0.85)
+polygon = PackedVector2Array(-16, 28, 16, 28, 16, 30, -16, 30)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -30, 16, 30, -16, 30)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

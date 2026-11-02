@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_world_2_prototype_runner"]
+
+[ext_resource type="Script" path="res://tests/test_world_2_prototype.gd" id="1_test"]
+
+[node name="TestWorld2PrototypeRunner" type="Node"]
+script = ExtResource("1_test")
+
