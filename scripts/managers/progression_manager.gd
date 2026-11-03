@@ -287,60 +287,40 @@ func reset_save_path() -> void:
 ## DEVELOPMENT / TESTING BYPASS CONFIGURATION (MILESTONE F3)
 ## =============================================================================
 ## Master switch for temporary development testing unlock mode.
-## When true AND running in a debug build (OS.is_debug_build()), all 5 worlds
-## and all 30 campaign levels can be directly selected and launched for manual testing.
-##
-## TO DISABLE FOR FINAL RELEASE:
-## Set DEV_DEFAULT_UNLOCK_ALL to false below.
-## Note: As an automated fail-safe, release exports (OS.is_debug_build() == false)
-## ALWAYS force this bypass to false regardless of this setting.
+## Release state: Dev Test Mode and Dev Unlock Mode are completely deactivated.
 const DEV_DEFAULT_UNLOCK_ALL: bool = false
-
-## Runtime property controlling dev testing unlock bypass.
-var dev_unlock_all_worlds: bool = DEV_DEFAULT_UNLOCK_ALL
-
-## Runtime property controlling developer testing mode (dev test mode).
-var dev_test_mode: bool = DEV_DEFAULT_UNLOCK_ALL
+var dev_unlock_all_worlds: bool = false
+var dev_test_mode: bool = false
 
 
-## Returns true if the development testing bypass is actively overriding unlock state.
+## Returns false in release: Dev testing unlock bypass is completely disabled.
 func is_dev_all_unlocked() -> bool:
-	if not OS.is_debug_build():
-		return false
-	return dev_test_mode or dev_unlock_all_worlds
+	return false
 
 
-## Returns true if Developer Test Mode is actively overriding unlock state in a debug build.
+## Returns false in release: Developer Test Mode is completely disabled.
 func is_dev_test_mode() -> bool:
-	return is_dev_all_unlocked()
+	return false
 
 
-## Enables or disables Developer Test Mode at runtime in debug builds.
-func set_dev_test_mode(enabled: bool) -> void:
-	dev_test_mode = enabled and OS.is_debug_build()
-	dev_unlock_all_worlds = dev_test_mode
-	progression_updated.emit()
+func set_dev_test_mode(_enabled: bool) -> void:
+	pass
 
 
-## Convenience method to enable Developer Test Mode.
 func enable_dev_test_mode() -> void:
-	set_dev_test_mode(true)
+	pass
 
 
-## Convenience method to disable Developer Test Mode.
 func disable_dev_test_mode() -> void:
-	set_dev_test_mode(false)
+	pass
 
 
-## Toggles Developer Test Mode and returns the new active state.
 func toggle_dev_test_mode() -> bool:
-	set_dev_test_mode(!is_dev_test_mode())
-	return is_dev_test_mode()
+	return false
 
 
-## Enables or disables the development testing bypass at runtime.
-func set_dev_unlock_all_worlds(enabled: bool) -> void:
-	set_dev_test_mode(enabled)
+func set_dev_unlock_all_worlds(_enabled: bool) -> void:
+	pass
 
 
 func _ready() -> void:
@@ -348,21 +328,12 @@ func _ready() -> void:
 	dev_unlock_all_worlds = false
 	dev_test_mode = false
 	if OS.is_debug_build():
-		# Allow CLI override: e.g. --unlock-all, --dev-test, --test-mode, --normal-progression, --test-sandbox, --save-path=<path>
+		# Testing harness arguments: --test-sandbox, --save-path=<path>
 		for arg in OS.get_cmdline_args():
-			if arg == "--unlock-all" or arg == "--dev-test" or arg == "--test-mode":
-				dev_test_mode = true
-				dev_unlock_all_worlds = true
-			elif arg == "--normal-progression":
-				dev_test_mode = false
-				dev_unlock_all_worlds = false
-			elif arg == "--test-sandbox":
+			if arg == "--test-sandbox":
 				current_save_path = "user://test_sandbox/sandbox_save.cfg"
 			elif arg.begins_with("--save-path="):
 				current_save_path = arg.substr("--save-path=".length())
-	else:
-		dev_unlock_all_worlds = false
-		dev_test_mode = false
 
 	load_data()
 
@@ -988,11 +959,6 @@ func get_endless_highest_cycle() -> int:
 
 ## Records or updates completion of a campaign level with strictly monotonic best results.
 func record_level_completion(level_id: String, stars: int, time: float, completed_obj_ids: Array) -> void:
-	# In Developer Test Mode: Do NOT pollute live save or modify persistent progression.
-	if is_dev_test_mode():
-		level_completed.emit(level_id, stars)
-		return
-
 	var existing: Dictionary = level_records.get(level_id, {
 		"completed": false,
 		"stars": 0,
@@ -1079,8 +1045,6 @@ func unlock_world(world_id: int) -> void:
 func is_world_unlocked(world_id: int) -> bool:
 	if world_id == 1:
 		return true
-	if is_dev_all_unlocked() and world_id >= 1 and world_id <= TOTAL_WORLDS:
-		return true
 	return unlocked_worlds.has(world_id)
 
 
@@ -1100,9 +1064,6 @@ func unlock_level(level_id: String) -> void:
 ## For any unlocked world, Level 1 is also unlocked.
 func is_level_unlocked(level_id: String) -> bool:
 	if level_id == "w1_l01":
-		return true
-
-	if is_dev_all_unlocked() and LEVEL_CATALOG.has(level_id):
 		return true
 
 	var w := get_world_id_from_level_id(level_id)

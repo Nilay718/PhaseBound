@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://capture_release_camp_menu"]
+
+[ext_resource type="Script" path="res://tests/capture_release_campaign_menu.gd" id="1_script"]
+
+[node name="CaptureReleaseCampaignMenu" type="Node"]
+script = ExtResource("1_script")
+

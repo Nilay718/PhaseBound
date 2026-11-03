@@ -341,10 +341,9 @@ func trigger_level_victory(results: Dictionary) -> void:
 
 	# Bank collected shards and permanent level phase cores upon level victory into Campaign balance
 	if ProgressionManager:
-		if not ProgressionManager.is_dev_test_mode():
-			ProgressionManager.add_campaign_shards(run_shards)
-			for core_id in run_phase_cores:
-				ProgressionManager.record_phase_core(core_id)
+		ProgressionManager.add_campaign_shards(run_shards)
+		for core_id in run_phase_cores:
+			ProgressionManager.record_phase_core(core_id)
 
 	# Persist completion and stars via ProgressionManager
 	if current_level_data and ProgressionManager:

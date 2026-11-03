@@ -26,7 +26,6 @@ extends Control
 var selected_world_id: int = 1
 var _selected_level_id: String = ""
 var _is_transitioning: bool = false
-var dev_test_toggle_button: Button = null
 
 
 func _ready() -> void:
@@ -38,7 +37,6 @@ func _ready() -> void:
 	cancel_button.pressed.connect(_on_cancel_pressed)
 
 	briefing_modal.visible = false
-	_setup_dev_test_toggle()
 	_refresh_ui()
 
 	# Focus first available card for gamepad/keyboard accessibility
@@ -55,78 +53,6 @@ func _input(event: InputEvent) -> void:
 		_handle_back_navigation()
 		get_viewport().set_input_as_handled()
 		return
-
-	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_F1 or (event.keycode == KEY_T and event.ctrl_pressed):
-			_on_dev_test_toggle_pressed()
-			get_viewport().set_input_as_handled()
-
-
-func _setup_dev_test_toggle() -> void:
-	if not OS.is_debug_build():
-		return
-
-	dev_test_toggle_button = Button.new()
-	dev_test_toggle_button.name = "DevTestToggleButton"
-	dev_test_toggle_button.custom_minimum_size = Vector2(160, 38)
-	dev_test_toggle_button.focus_mode = Control.FOCUS_ALL
-	dev_test_toggle_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	dev_test_toggle_button.add_theme_font_size_override("font_size", 12)
-	dev_test_toggle_button.pressed.connect(_on_dev_test_toggle_pressed)
-
-	if has_node("Header"):
-		$Header.add_child(dev_test_toggle_button)
-		$Header.move_child(dev_test_toggle_button, 1)
-
-	_update_dev_test_toggle_visuals()
-
-
-func _update_dev_test_toggle_visuals() -> void:
-	if not dev_test_toggle_button:
-		return
-	var active: bool = ProgressionManager and ProgressionManager.is_dev_test_mode()
-	var style := StyleBoxFlat.new()
-	style.corner_radius_top_left = 6
-	style.corner_radius_top_right = 6
-	style.corner_radius_bottom_right = 6
-	style.corner_radius_bottom_left = 6
-	style.border_width_left = 2
-	style.border_width_top = 2
-	style.border_width_right = 2
-	style.border_width_bottom = 2
-
-	if active:
-		dev_test_toggle_button.text = "⚡ DEV TEST: ON"
-		style.bg_color = Color(0.22, 0.16, 0.04, 0.95)
-		style.border_color = Color(1.0, 0.85, 0.2, 0.95)
-		dev_test_toggle_button.add_theme_color_override("font_color", Color(1.0, 0.9, 0.3, 1.0))
-		dev_test_toggle_button.add_theme_color_override("font_hover_color", Color(1.0, 1.0, 1.0, 1.0))
-	else:
-		dev_test_toggle_button.text = "⚙ DEV TEST: OFF"
-		style.bg_color = Color(0.08, 0.1, 0.16, 0.85)
-		style.border_color = Color(0.3, 0.5, 0.75, 0.5)
-		dev_test_toggle_button.add_theme_color_override("font_color", Color(0.7, 0.8, 0.9, 0.8))
-		dev_test_toggle_button.add_theme_color_override("font_hover_color", Color(1.0, 1.0, 1.0, 1.0))
-
-	dev_test_toggle_button.add_theme_stylebox_override("normal", style)
-	var hover_style: StyleBoxFlat = style.duplicate()
-	if active:
-		hover_style.bg_color = Color(0.32, 0.24, 0.06, 1.0)
-		hover_style.border_color = Color(1.0, 0.95, 0.4, 1.0)
-	else:
-		hover_style.bg_color = Color(0.12, 0.16, 0.26, 0.95)
-		hover_style.border_color = Color(0, 0.83, 1, 0.8)
-	dev_test_toggle_button.add_theme_stylebox_override("hover", hover_style)
-	dev_test_toggle_button.add_theme_stylebox_override("pressed", hover_style)
-	dev_test_toggle_button.add_theme_stylebox_override("focus", hover_style)
-
-
-func _on_dev_test_toggle_pressed() -> void:
-	if not ProgressionManager:
-		return
-	ProgressionManager.toggle_dev_test_mode()
-	_update_dev_test_toggle_visuals()
-	_refresh_ui()
 
 
 func _handle_back_navigation() -> void:
@@ -156,7 +82,6 @@ func select_world(world_id: int) -> void:
 
 
 func _refresh_ui() -> void:
-	_update_dev_test_toggle_visuals()
 	_populate_world_tabs()
 	_update_header_stats()
 	_update_world_banner()
@@ -273,10 +198,7 @@ func _populate_world_tabs() -> void:
 		var prog_lbl := Label.new()
 		prog_lbl.add_theme_font_size_override("font_size", 11)
 		if is_unlocked:
-			if ProgressionManager.is_dev_test_mode() and not is_genuinely_unlocked:
-				prog_lbl.text = "TEST ACCESS"
-				prog_lbl.modulate = Color(1.0, 0.85, 0.2, 0.95)
-			elif is_completed:
+			if is_completed:
 				prog_lbl.text = "✓ CLEAR"
 				prog_lbl.modulate = Color(0.2, 1.0, 0.4, 1.0)
 			else:
@@ -297,12 +219,8 @@ func _update_header_stats() -> void:
 		total_stars_label.text = "★ 0 / 18 STARS"
 		return
 
-	if ProgressionManager.is_dev_test_mode():
-		title_label.text = "CAMPAIGN SECTOR SELECT [DEV TEST MODE]"
-		title_label.modulate = Color(1.0, 0.85, 0.2, 1.0)
-	else:
-		title_label.text = "CAMPAIGN SECTOR SELECT"
-		title_label.modulate = Color(0, 0.83, 1, 1)
+	title_label.text = "CAMPAIGN SECTOR SELECT"
+	title_label.modulate = Color(0, 0.83, 1, 1)
 
 	var world_stars: int = ProgressionManager.get_world_stars(selected_world_id)
 	var world_max: int = ProgressionManager.get_world_max_stars(selected_world_id)
@@ -324,13 +242,9 @@ func _update_world_banner() -> void:
 	var accent: Color = meta.get("accent_color", Color(0, 0.83, 1))
 
 	if is_unlocked:
-		var dev_tag: String = " [DEV ACCESS]" if (ProgressionManager.is_dev_test_mode() and not ProgressionManager.unlocked_worlds.has(selected_world_id)) else ""
-		world_title_label.text = "WORLD %d: %s — %s%s" % [selected_world_id, str(meta.get("name", "")).to_upper(), meta.get("subtitle", ""), dev_tag]
+		world_title_label.text = "WORLD %d: %s — %s" % [selected_world_id, str(meta.get("name", "")).to_upper(), meta.get("subtitle", "")]
 		world_title_label.modulate = accent
-		if ProgressionManager.is_dev_test_mode() and not ProgressionManager.unlocked_worlds.has(selected_world_id):
-			world_status_label.text = "SECTOR PROGRESS: %d / 6 CLEARED  |  STARS: %d / 18 [TEST ACCESS]" % [completed, stars]
-		else:
-			world_status_label.text = "SECTOR PROGRESS: %d / 6 CLEARED  |  STARS: %d / 18" % [completed, stars]
+		world_status_label.text = "SECTOR PROGRESS: %d / 6 CLEARED  |  STARS: %d / 18" % [completed, stars]
 		world_status_label.modulate = Color(0.85, 0.92, 1.0, 0.9)
 	else:
 		world_title_label.text = "WORLD %d: %s [🔒 RESTRICTED]" % [selected_world_id, str(meta.get("name", "")).to_upper()]
@@ -423,9 +337,6 @@ func _create_level_card(level_data: LevelData, is_unlocked: bool, is_completed: 
 	elif is_completed:
 		status_lbl.text = "✓ CLEAR"
 		status_lbl.modulate = Color(0.2, 1.0, 0.4, 1.0)
-	elif ProgressionManager.is_dev_test_mode() and not ProgressionManager.unlocked_levels.has(level_data.level_id) and level_data.level_id != "w1_l01":
-		status_lbl.text = "● TEST ACCESS"
-		status_lbl.modulate = Color(1.0, 0.85, 0.2, 1.0)
 	else:
 		status_lbl.text = "● READY"
 		status_lbl.modulate = Color(0.0, 0.83, 1.0, 1.0)
