@@ -18,11 +18,13 @@ desktop.ini
 .idea/
 
 # Exported binaries and packages
+builds/
 *.apk
 *.aab
 *.exe
 *.zip
 *.pck
+*.idsig
 
 # Keystores, signing keys, and secrets
 *.keystore
