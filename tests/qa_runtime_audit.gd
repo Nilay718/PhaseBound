@@ -1,7 +1,7 @@
 extends Node
 
-const ARTIFACT_DIR: String = "C:/Users/nilay/.gemini/antigravity/brain/168cd6c5-01d5-4f99-a71f-b22b8e539d64"
-const SAVE_BACKUP: String = "E:/PhaseBound/phasebound_save_backup_qa.cfg"
+const ARTIFACT_DIR: String = "user://captures"
+const SAVE_BACKUP: String = "user://test_sandbox/phasebound_save_backup_qa.cfg"
 
 var results: Dictionary = {
 	"main_menu": false,
@@ -23,6 +23,8 @@ var results: Dictionary = {
 }
 
 func _ready() -> void:
+	if not DirAccess.dir_exists_absolute(ARTIFACT_DIR):
+		DirAccess.make_dir_recursive_absolute(ARTIFACT_DIR)
 	print("\n========================================================")
 	print("--- STARTING PHASEBOUND COMPREHENSIVE QA RUNTIME AUDIT ---")
 	print("========================================================")

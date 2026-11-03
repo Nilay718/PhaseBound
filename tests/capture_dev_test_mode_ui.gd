@@ -1,9 +1,11 @@
 extends Node
 
-const ARTIFACT_DIR: String = "C:/Users/nilay/.gemini/antigravity/brain/168cd6c5-01d5-4f99-a71f-b22b8e539d64"
+const ARTIFACT_DIR: String = "user://captures"
 const SANDBOX_SAVE: String = "user://test_sandbox/test_capture_save.cfg"
 
 func _ready() -> void:
+	if not DirAccess.dir_exists_absolute(ARTIFACT_DIR):
+		DirAccess.make_dir_recursive_absolute(ARTIFACT_DIR)
 	print("Capturing Developer Level Testing Mode UI screenshots...")
 	ProgressionManager.set_custom_save_path(SANDBOX_SAVE)
 

@@ -71,7 +71,7 @@ In addition to the authored campaign, PhaseBound includes an **Endless Mode**:
 - **Game Engine:** Godot Engine v4.7.2 stable (`GL Compatibility` rendering backend for maximum mobile compatibility).
 - **Architecture:** Target deployment on `arm64-v8a` (Android) and `x86_64` (Windows Desktop).
 - **Styling & Shaders:** Custom GLSL shaders (`cyberpunk_runner.gdshader`) providing real-time phase recoloring, neon edge outlines, and hit flash effects.
-- **Save System:** Local encrypted save files (`phasebound_save.cfg`) featuring cryptographic hash verification to protect progression, stars, and currency against corruption.
+- **Save System:** Local atomic schema-versioned save files (`phasebound_save.cfg`) featuring generation tracking, backup rotation, and automatic quarantine protection against corruption.
 
 ---
 
@@ -106,10 +106,11 @@ The project includes over **40 automated test suites** (`tests/`) executable via
 - [x] Power-up system: Shield, Energy Magnet, Chrono Slow, and Score Multiplier.
 - [x] Cosmetic Wardrobe system with custom cyber-runner skin shaders.
 - [x] Android release export with adaptive branding, signed release APK, and zero splash delays.
-- [x] Local encrypted save persistence and automated QA test suite.
+- [x] Local atomic versioned save persistence and automated QA test suite.
 
 ### Planned / Conceptual Ideas (Future Roadmap)
 - [ ] Online asynchronous ghost runs and global leaderboards.
 - [ ] Daily challenge seeded runs with unique modifier mutators.
 - [ ] Community level editor with custom pattern export.
 - [ ] Additional soundtrack stems and reactive audio synthesizers.
+

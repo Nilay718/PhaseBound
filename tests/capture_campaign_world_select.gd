@@ -1,9 +1,11 @@
 extends Node
 
-const ARTIFACT_DIR: String = "C:/Users/nilay/.gemini/antigravity-ide/brain/168cd6c5-01d5-4f99-a71f-b22b8e539d64"
+const ARTIFACT_DIR: String = "user://captures"
 
 
 func _ready() -> void:
+	if not DirAccess.dir_exists_absolute(ARTIFACT_DIR):
+		DirAccess.make_dir_recursive_absolute(ARTIFACT_DIR)
 	print("Starting Campaign World Select screen visual capture...")
 
 	# Simulate completing World 1 to unlock World 2

@@ -1,9 +1,11 @@
 extends Node
 
-const ARTIFACT_DIR: String = "C:/Users/nilay/.gemini/antigravity/brain/168cd6c5-01d5-4f99-a71f-b22b8e539d64"
+const ARTIFACT_DIR: String = "user://captures"
 
 
 func _ready() -> void:
+	if not DirAccess.dir_exists_absolute(ARTIFACT_DIR):
+		DirAccess.make_dir_recursive_absolute(ARTIFACT_DIR)
 	print("--- BEGINNING WORLD 2 PROTOTYPE SCREENSHOT CAPTURE ---")
 
 	var game_scene: PackedScene = preload("res://scenes/game/game.tscn")
