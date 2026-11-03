@@ -35,6 +35,11 @@ extends Control
 # About Modal
 @onready var about_panel: Control = $AboutPanel
 @onready var about_close_button: Button = $AboutPanel/Window/VBox/CloseButton
+@onready var htp_tab_btn: Button = get_node_or_null("AboutPanel/Window/VBox/TabRow/HowToPlayTabButton")
+@onready var about_tab_btn: Button = get_node_or_null("AboutPanel/Window/VBox/TabRow/AboutTabButton")
+@onready var htp_content: Control = get_node_or_null("AboutPanel/Window/VBox/ContentContainer/HowToPlayContent")
+@onready var about_content: Control = get_node_or_null("AboutPanel/Window/VBox/ContentContainer/AboutContent")
+var _sfx_initialized: bool = false
 
 # Wardrobe Modal
 @onready var wardrobe_panel: Control = $WardrobePanel
@@ -110,6 +115,10 @@ func _ready() -> void:
 
 	# About modal
 	about_close_button.pressed.connect(_on_about_close_pressed)
+	if htp_tab_btn:
+		htp_tab_btn.pressed.connect(_on_htp_tab_pressed)
+	if about_tab_btn:
+		about_tab_btn.pressed.connect(_on_about_tab_pressed)
 
 	# Wardrobe modal
 	wardrobe_equip_button.pressed.connect(_on_wardrobe_equip_pressed)
@@ -178,11 +187,13 @@ func _update_best_score_display() -> void:
 
 
 func _init_settings_sliders() -> void:
+	_sfx_initialized = false
 	if AudioManager:
 		bgm_slider.value = AudioManager.bgm_volume
 		sfx_slider.value = AudioManager.sfx_volume
 		bgm_val_label.text = "%d%%" % int(AudioManager.bgm_volume * 100.0)
 		sfx_val_label.text = "%d%%" % int(AudioManager.sfx_volume * 100.0)
+	_sfx_initialized = true
 
 
 var _is_transitioning: bool = false
@@ -231,16 +242,40 @@ func _on_bgm_slider_changed(value: float) -> void:
 func _on_sfx_slider_changed(value: float) -> void:
 	if AudioManager:
 		AudioManager.set_sfx_volume(value)
-		AudioManager.play_flip()
+		if _sfx_initialized:
+			AudioManager.play_shard_collect()
 	sfx_val_label.text = "%d%%" % int(value * 100.0)
 
 
 func _on_about_pressed() -> void:
+	_on_htp_tab_pressed()
 	about_panel.visible = true
 
 
 func _on_about_close_pressed() -> void:
 	about_panel.visible = false
+
+
+func _on_htp_tab_pressed() -> void:
+	if htp_content:
+		htp_content.visible = true
+	if about_content:
+		about_content.visible = false
+	if htp_tab_btn:
+		htp_tab_btn.add_theme_color_override("font_color", Color(0, 0.83, 1, 1))
+	if about_tab_btn:
+		about_tab_btn.add_theme_color_override("font_color", Color(0.65, 0.75, 0.9, 0.8))
+
+
+func _on_about_tab_pressed() -> void:
+	if htp_content:
+		htp_content.visible = false
+	if about_content:
+		about_content.visible = true
+	if htp_tab_btn:
+		htp_tab_btn.add_theme_color_override("font_color", Color(0.65, 0.75, 0.9, 0.8))
+	if about_tab_btn:
+		about_tab_btn.add_theme_color_override("font_color", Color(0, 0.83, 1, 1))
 
 
 func _input(event: InputEvent) -> void:

@@ -56,6 +56,29 @@ var _is_cycle_announcement_open: bool = false
 @onready var resume_button: Button = $PausePanel/VBox/ResumeButton
 @onready var pause_restart_button: Button = $PausePanel/VBox/RestartButton
 @onready var pause_menu_button: Button = $PausePanel/VBox/MainMenuButton
+@onready var pause_title_label: Label = $PausePanel/VBox/TitleLabel
+@onready var pause_subtitle_label: Label = get_node_or_null("PausePanel/VBox/SubtitleLabel")
+@onready var pause_campaign_card: Control = get_node_or_null("PausePanel/VBox/CampaignCard")
+@onready var campaign_progress_label: Label = get_node_or_null("PausePanel/VBox/CampaignCard/CampaignVBox/CampaignProgressLabel")
+@onready var campaign_progress_bar: ProgressBar = get_node_or_null("PausePanel/VBox/CampaignCard/CampaignVBox/CampaignProgressBar")
+@onready var campaign_obj1_label: Label = get_node_or_null("PausePanel/VBox/CampaignCard/CampaignVBox/ObjectivesList/Obj1Label")
+@onready var campaign_obj2_label: Label = get_node_or_null("PausePanel/VBox/CampaignCard/CampaignVBox/ObjectivesList/Obj2Label")
+@onready var campaign_obj3_label: Label = get_node_or_null("PausePanel/VBox/CampaignCard/CampaignVBox/ObjectivesList/Obj3Label")
+
+@onready var pause_endless_card: Control = get_node_or_null("PausePanel/VBox/EndlessCard")
+@onready var endless_score_val: Label = get_node_or_null("PausePanel/VBox/EndlessCard/EndlessGrid/ScoreRow/ScoreVal")
+@onready var endless_best_score_val: Label = get_node_or_null("PausePanel/VBox/EndlessCard/EndlessGrid/BestScoreRow/BestScoreVal")
+@onready var endless_dist_val: Label = get_node_or_null("PausePanel/VBox/EndlessCard/EndlessGrid/DistRow/DistVal")
+@onready var endless_best_dist_val: Label = get_node_or_null("PausePanel/VBox/EndlessCard/EndlessGrid/BestDistRow/BestDistVal")
+@onready var endless_shards_val: Label = get_node_or_null("PausePanel/VBox/EndlessCard/EndlessGrid/ShardsRow/ShardsVal")
+@onready var endless_banked_shards_val: Label = get_node_or_null("PausePanel/VBox/EndlessCard/EndlessGrid/BankedShardsRow/BankedShardsVal")
+@onready var endless_mult_val: Label = get_node_or_null("PausePanel/VBox/EndlessCard/EndlessGrid/MultRow/MultVal")
+@onready var endless_highest_cycle_val: Label = get_node_or_null("PausePanel/VBox/EndlessCard/EndlessGrid/CycleRow/CycleVal")
+
+# Celebration elements
+@onready var celebration_box: Control = get_node_or_null("GameOverPanel/VBox/CelebrationBox")
+@onready var celebration_score_label: Label = get_node_or_null("GameOverPanel/VBox/CelebrationBox/CelebrationVBox/CelebrationScoreLabel")
+@onready var celebration_dist_label: Label = get_node_or_null("GameOverPanel/VBox/CelebrationBox/CelebrationVBox/CelebrationDistLabel")
 
 # Game Over overlay elements
 @onready var game_over_panel: Control = $GameOverPanel
@@ -464,16 +487,141 @@ func _on_resume_pressed() -> void:
 	GameManager.resume_game()
 
 
+func _find_objective_tracker() -> ObjectiveTracker:
+	return get_tree().root.find_child("ObjectiveTracker", true, false) as ObjectiveTracker
+
+
+func _update_campaign_pause_objectives() -> void:
+	if not GameManager or not GameManager.current_level_data:
+		return
+	var objs: Array = GameManager.current_level_data.objectives
+	var labels: Array[Label] = [campaign_obj1_label, campaign_obj2_label, campaign_obj3_label]
+
+	var tracker: ObjectiveTracker = _find_objective_tracker()
+	var flips_used: int = tracker.flip_count if tracker else 0
+	var shards_collected: int = GameManager.physical_shards if ("physical_shards" in GameManager) else GameManager.run_shards
+
+	for i in range(3):
+		var lbl: Label = labels[i]
+		if not lbl:
+			continue
+		if i < objs.size():
+			var obj: LevelObjective = objs[i]
+			lbl.visible = true
+			match obj.type:
+				LevelObjective.ObjectiveType.REACH_GATE:
+					var target: int = int(obj.target_value)
+					var curr: int = GameManager.score
+					var done: bool = (curr >= target)
+					lbl.text = "★ %d  ⚑ Reach Gate (%d M) — %d M [%s]" % [i + 1, target, curr, "REACHED" if done else "IN PROGRESS"]
+					lbl.add_theme_color_override("font_color", Color(0.2, 1.0, 0.45) if done else Color(0.85, 0.9, 0.96))
+				LevelObjective.ObjectiveType.MAX_FLIPS:
+					var budget: int = int(obj.target_value)
+					var failed: bool = (flips_used > budget)
+					lbl.text = "★ %d  ⤾ Flip Budget (Max: %d) — %d Used [%s]" % [i + 1, budget, flips_used, "FAILED" if failed else "ON TRACK"]
+					lbl.add_theme_color_override("font_color", Color(1.0, 0.25, 0.35) if failed else Color(0.2, 1.0, 0.45))
+				LevelObjective.ObjectiveType.COLLECT_SHARDS:
+					var req: int = int(obj.target_value)
+					var met: bool = (shards_collected >= req)
+					lbl.text = "★ %d  ◆ Energy Shards (%d Req) — %d Banked [%s]" % [i + 1, req, shards_collected, "COMPLETE" if met else "COLLECTING"]
+					lbl.add_theme_color_override("font_color", Color(0.2, 1.0, 0.45) if met else Color(0.85, 0.9, 0.96))
+				LevelObjective.ObjectiveType.NO_DAMAGE:
+					var dmg: int = tracker.damage_taken if tracker else 0
+					var intact: bool = (dmg == 0)
+					lbl.text = "★ %d  🛡 Hull Integrity — %s" % [i + 1, "INTACT (0 DAMAGE)" if intact else "DAMAGED"]
+					lbl.add_theme_color_override("font_color", Color(0.2, 1.0, 0.45) if intact else Color(1.0, 0.25, 0.35))
+				_:
+					lbl.text = "★ %d  %s" % [i + 1, obj.description]
+					lbl.add_theme_color_override("font_color", Color(0.85, 0.9, 0.96))
+		else:
+			lbl.visible = false
+
+
 func _on_game_paused() -> void:
 	if _sector_banner_tween and _sector_banner_tween.is_valid():
 		_sector_banner_tween.pause()
 
-	if GameManager.current_mode == GameManager.GameMode.CAMPAIGN and GameManager.current_level_data:
+	var is_campaign: bool = (GameManager.current_mode == GameManager.GameMode.CAMPAIGN and GameManager.current_level_data != null)
+
+	if is_campaign:
+		# Header
+		if pause_title_label:
+			pause_title_label.text = "TACTICAL PAUSE"
+		if pause_subtitle_label:
+			pause_subtitle_label.text = "%s // %s" % [GameManager.current_level_data.title.to_upper(), GameManager.current_level_data.subtitle.to_upper()]
+		
+		# Show Campaign Card, hide Endless Card
+		if pause_campaign_card:
+			pause_campaign_card.visible = true
+		if pause_endless_card:
+			pause_endless_card.visible = false
+
+		# Update Campaign Progress
+		var target_dist: float = maxf(GameManager.current_level_data.target_distance, 1.0)
+		var current_dist: float = float(GameManager.score)
+		var progress_pct: int = int(clampf((current_dist / target_dist) * 100.0, 0.0, 100.0))
+		
+		if campaign_progress_label:
+			campaign_progress_label.text = "EXTRACTION GATE: %d M / %d M (%d%%)" % [int(current_dist), int(target_dist), progress_pct]
+		if campaign_progress_bar:
+			campaign_progress_bar.max_value = target_dist
+			campaign_progress_bar.value = current_dist
+
+		# Update Objectives list
+		_update_campaign_pause_objectives()
+
 		pause_distance_label.text = "PROGRESS: %d M / %d M" % [GameManager.score, int(GameManager.current_level_data.target_distance)]
 		pause_menu_button.text = "CAMPAIGN MENU"
+		pause_restart_button.text = "RESTART LEVEL"
 	else:
-		pause_distance_label.text = "DISTANCE: %s M  |  SCORE: %s PTS" % [_format_number(int(GameManager.distance_travelled)), _format_number(GameManager.score)]
+		# Header
+		if pause_title_label:
+			pause_title_label.text = "ENDLESS RUN SUSPENDED"
+		if pause_subtitle_label:
+			pause_subtitle_label.text = "CYCLE %02d // SPEED: %d PX/S" % [GameManager.current_cycle, int(GameManager.game_speed)]
+		
+		# Show Endless Card, hide Campaign Card
+		if pause_campaign_card:
+			pause_campaign_card.visible = false
+		if pause_endless_card:
+			pause_endless_card.visible = true
+
+		# Telemetry
+		var cur_dist: int = int(round(GameManager.distance_travelled))
+		var cur_score: int = GameManager.score
+		var cur_shards: int = GameManager.run_shards
+		var mult_factor: int = PowerUpManager.get_multiplier_factor() if PowerUpManager else 1
+
+		if endless_score_val:
+			endless_score_val.text = "%s PTS" % _format_number(cur_score)
+		if endless_dist_val:
+			endless_dist_val.text = "%s M" % _format_number(cur_dist)
+		if endless_shards_val:
+			endless_shards_val.text = "%s ◆" % _format_number(cur_shards)
+		if endless_mult_val:
+			endless_mult_val.text = "%d.0x %s" % [mult_factor, "ACTIVE" if mult_factor > 1 else "BASE"]
+			if mult_factor > 1:
+				endless_mult_val.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
+			else:
+				endless_mult_val.add_theme_color_override("font_color", Color(0.85, 0.9, 0.96))
+
+		var best_score: int = ProgressionManager.endless_high_score if ProgressionManager else GameManager.high_score
+		var best_dist: int = ProgressionManager.endless_best_distance if ProgressionManager else GameManager.best_distance
+		var banked_shards: int = ProgressionManager.get_endless_shards() if ProgressionManager else 0
+		var highest_cycle: int = ProgressionManager.get_endless_highest_cycle() if ProgressionManager else 1
+
+		if endless_best_score_val:
+			endless_best_score_val.text = "%s PTS" % _format_number(best_score)
+		if endless_best_dist_val:
+			endless_best_dist_val.text = "%s M" % _format_number(best_dist)
+		if endless_banked_shards_val:
+			endless_banked_shards_val.text = "%s ◆" % _format_number(banked_shards)
+		if endless_highest_cycle_val:
+			endless_highest_cycle_val.text = "CYCLE %02d" % highest_cycle
+
+		pause_distance_label.text = "DISTANCE: %s M  |  SCORE: %s PTS" % [_format_number(cur_dist), _format_number(cur_score)]
 		pause_menu_button.text = "MAIN MENU"
+		pause_restart_button.text = "RESTART RUN"
 
 	pause_shards_label.text = "SHARDS COLLECTED: %d" % GameManager.run_shards
 	pause_panel.visible = true
@@ -483,6 +631,17 @@ func _on_game_resumed() -> void:
 	if _sector_banner_tween and _sector_banner_tween.is_valid():
 		_sector_banner_tween.play()
 	pause_panel.visible = false
+
+
+func _play_celebration_pulse() -> void:
+	if not new_record_label:
+		return
+	var tween: Tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	new_record_label.scale = Vector2(0.85, 0.85)
+	new_record_label.pivot_offset = new_record_label.size * 0.5
+	tween.tween_property(new_record_label, "scale", Vector2(1.15, 1.15), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(new_record_label, "scale", Vector2(1.0, 1.0), 0.18).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _on_game_over() -> void:
@@ -507,6 +666,8 @@ func _on_game_over() -> void:
 		game_over_title.text = "MISSION FAILED"
 		new_record_label.visible = false
 		record_score_label.visible = false
+		if celebration_box:
+			celebration_box.visible = false
 		if cycle_summary_label:
 			cycle_summary_label.visible = false
 		final_score_label.text = "DISTANCE REACHED: %d M / %d M" % [GameManager.score, int(GameManager.current_level_data.target_distance)]
@@ -514,12 +675,65 @@ func _on_game_over() -> void:
 		game_over_menu_button.text = "CAMPAIGN MENU"
 	else:
 		game_over_title.text = "PHASE COLLAPSE"
-		var is_new_record: bool = GameManager.score >= GameManager.high_score and GameManager.score > 0
-		new_record_label.visible = is_new_record
-		new_record_label.text = "★ NEW BEST SCORE! ★"
+		var cur_dist_int: int = int(round(GameManager.distance_travelled))
+		var cur_score_int: int = GameManager.score
+
+		var is_new_score: bool = GameManager.last_run_new_high_score
+		var is_new_dist: bool = GameManager.last_run_new_best_distance
+		var any_new_record: bool = (is_new_score or is_new_dist)
+
+		new_record_label.visible = any_new_record
+
+		if any_new_record:
+			if is_new_score and is_new_dist:
+				new_record_label.text = "★ NEW HIGH SCORE & BEST DISTANCE! ★"
+				new_record_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
+			elif is_new_score:
+				new_record_label.text = "★ NEW HIGH SCORE! ★"
+				new_record_label.add_theme_color_override("font_color", Color(0.0, 0.83, 1.0))
+			else:
+				new_record_label.text = "★ NEW BEST DISTANCE! ★"
+				new_record_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.65))
+
+			if celebration_box:
+				celebration_box.visible = true
+				if celebration_score_label:
+					if is_new_score:
+						celebration_score_label.visible = true
+						celebration_score_label.text = "NEW HIGH SCORE: %s PTS  (PREV: %s PTS)" % [
+							_format_number(cur_score_int),
+							_format_number(GameManager.last_run_prev_high_score)
+						]
+					else:
+						celebration_score_label.visible = false
+
+				if celebration_dist_label:
+					if is_new_dist:
+						celebration_dist_label.visible = true
+						celebration_dist_label.text = "NEW BEST DISTANCE: %s M  (PREV: %s M)" % [
+							_format_number(cur_dist_int),
+							_format_number(GameManager.last_run_prev_best_distance)
+						]
+					else:
+						celebration_dist_label.visible = false
+
+			# Play celebration sound & animation
+			if AudioManager:
+				AudioManager.play_core_collect()
+			_play_celebration_pulse()
+		else:
+			if celebration_box:
+				celebration_box.visible = false
+
 		record_score_label.visible = true
-		record_score_label.text = "BEST SCORE: %s PTS" % _format_number(GameManager.high_score)
-		final_score_label.text = "FINAL SCORE: %s PTS  (DIST: %s M)" % [_format_number(GameManager.score), _format_number(int(GameManager.distance_travelled))]
+		record_score_label.text = "BEST SCORE: %s PTS  |  BEST DIST: %s M" % [
+			_format_number(GameManager.high_score),
+			_format_number(GameManager.best_distance)
+		]
+		final_score_label.text = "FINAL SCORE: %s PTS  (DIST: %s M)" % [
+			_format_number(cur_score_int),
+			_format_number(cur_dist_int)
+		]
 		if cycle_summary_label:
 			cycle_summary_label.visible = true
 			cycle_summary_label.text = "HIGHEST CYCLE REACHED: CYCLE %02d" % GameManager.get_highest_cycle()

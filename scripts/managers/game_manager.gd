@@ -77,6 +77,12 @@ var best_distance: int:
 
 var _best_distance_fallback: int = 0
 
+## Personal best celebration tracking for Endless Game Over
+var last_run_new_high_score: bool = false
+var last_run_new_best_distance: bool = false
+var last_run_prev_high_score: int = 0
+var last_run_prev_best_distance: int = 0
+
 ## Current obstacle scroll speed in pixels per second.
 var game_speed: float = 340.0
 var base_speed: float = 340.0
@@ -225,6 +231,10 @@ func start_game() -> void:
 
 	current_state = State.PLAYING
 	is_cinematic = false
+	last_run_new_high_score = false
+	last_run_new_best_distance = false
+	last_run_prev_high_score = high_score
+	last_run_prev_best_distance = best_distance
 	score = 0
 	_score_accum = 0.0
 	distance_travelled = 0.0
@@ -306,6 +316,11 @@ func trigger_game_over() -> void:
 	# Check and persist high score & best distance in Endless Mode
 	if current_mode == GameMode.ENDLESS:
 		var dist_int: int = int(round(distance_travelled))
+		last_run_prev_high_score = high_score
+		last_run_prev_best_distance = best_distance
+		last_run_new_high_score = (score > last_run_prev_high_score)
+		last_run_new_best_distance = (dist_int > last_run_prev_best_distance)
+
 		if ProgressionManager:
 			if ProgressionManager.record_endless_score(score):
 				high_score_updated.emit(high_score)

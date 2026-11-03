@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://hud_scene_01"]
+[gd_scene load_steps=13 format=3 uid="uid://hud_scene_01"]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/mission_objective_hud.tscn" id="2_mission_hud"]
@@ -101,6 +101,54 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_window"]
+bg_color = Color(0.04, 0.05, 0.09, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_card"]
+bg_color = Color(0.06, 0.08, 0.14, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15, 0.25, 0.4, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_celebration_box"]
+bg_color = Color(0.1, 0.08, 0.04, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.2, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
 
 [node name="HUD" type="CanvasLayer"]
 process_mode = 3
@@ -377,6 +425,22 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.03, 0.04, 0.07, 0.88)
 
+[node name="WindowBg" type="PanelContainer" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -225.0
+offset_right = 280.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_window")
+
 [node name="VBox" type="VBoxContainer" parent="PausePanel"]
 layout_mode = 1
 anchors_preset = 8
@@ -384,74 +448,282 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -160.0
-offset_right = 180.0
-offset_bottom = 160.0
+offset_left = -260.0
+offset_top = -215.0
+offset_right = 260.0
+offset_bottom = 215.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="PausePanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.831373, 1, 1)
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 24
 text = "SYSTEM PAUSED"
 horizontal_alignment = 1
 
+[node name="SubtitleLabel" type="Label" parent="PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "TACTICAL SUSPENSION"
+horizontal_alignment = 1
+
+[node name="CampaignCard" type="PanelContainer" parent="PausePanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
+
+[node name="CampaignVBox" type="VBoxContainer" parent="PausePanel/VBox/CampaignCard"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CampaignProgressLabel" type="Label" parent="PausePanel/VBox/CampaignCard/CampaignVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "EXTRACTION GATE: 0 M / 800 M (0%)"
+
+[node name="CampaignProgressBar" type="ProgressBar" parent="PausePanel/VBox/CampaignCard/CampaignVBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+max_value = 800.0
+show_percentage = false
+
+[node name="ObjectivesList" type="VBoxContainer" parent="PausePanel/VBox/CampaignCard/CampaignVBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Obj1Label" type="Label" parent="PausePanel/VBox/CampaignCard/CampaignVBox/ObjectivesList"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "★ 1  ⚑ Reach Extraction Gate"
+
+[node name="Obj2Label" type="Label" parent="PausePanel/VBox/CampaignCard/CampaignVBox/ObjectivesList"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "★ 2  ⤾ Gravity Flip Budget"
+
+[node name="Obj3Label" type="Label" parent="PausePanel/VBox/CampaignCard/CampaignVBox/ObjectivesList"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "★ 3  ◆ Energy Shards"
+
+[node name="EndlessCard" type="PanelContainer" parent="PausePanel/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
+
+[node name="EndlessGrid" type="GridContainer" parent="PausePanel/VBox/EndlessCard"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="CurrentRunHeader" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "CURRENT RUN"
+
+[node name="RecordsHeader" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.65, 1)
+theme_override_font_sizes/font_size = 12
+text = "ALL-TIME RECORDS"
+
+[node name="ScoreRow" type="HBoxContainer" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+
+[node name="ScoreLbl" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/ScoreRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Score:"
+
+[node name="ScoreVal" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/ScoreRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "0 PTS"
+horizontal_alignment = 2
+
+[node name="BestScoreRow" type="HBoxContainer" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+
+[node name="BestScoreLbl" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/BestScoreRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Best Score:"
+
+[node name="BestScoreVal" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/BestScoreRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "0 PTS"
+horizontal_alignment = 2
+
+[node name="DistRow" type="HBoxContainer" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+
+[node name="DistLbl" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/DistRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Distance:"
+
+[node name="DistVal" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/DistRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "0 M"
+horizontal_alignment = 2
+
+[node name="BestDistRow" type="HBoxContainer" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+
+[node name="BestDistLbl" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/BestDistRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Best Distance:"
+
+[node name="BestDistVal" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/BestDistRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "0 M"
+horizontal_alignment = 2
+
+[node name="ShardsRow" type="HBoxContainer" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+
+[node name="ShardsLbl" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/ShardsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Run Shards:"
+
+[node name="ShardsVal" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/ShardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "0 ◆"
+horizontal_alignment = 2
+
+[node name="BankedShardsRow" type="HBoxContainer" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+
+[node name="BankedShardsLbl" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/BankedShardsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Banked Shards:"
+
+[node name="BankedShardsVal" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/BankedShardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "0 ◆"
+horizontal_alignment = 2
+
+[node name="MultRow" type="HBoxContainer" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+
+[node name="MultLbl" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/MultRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Multiplier:"
+
+[node name="MultVal" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/MultRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "1.0x BASE"
+horizontal_alignment = 2
+
+[node name="CycleRow" type="HBoxContainer" parent="PausePanel/VBox/EndlessCard/EndlessGrid"]
+layout_mode = 2
+
+[node name="CycleLbl" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/CycleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Highest Cycle:"
+
+[node name="CycleVal" type="Label" parent="PausePanel/VBox/EndlessCard/EndlessGrid/CycleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "CYCLE 01"
+horizontal_alignment = 2
+
 [node name="DistanceLabel" type="Label" parent="PausePanel/VBox"]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.9, 0.98, 0.9)
-theme_override_font_sizes/font_size = 18
-text = "DISTANCE SURVIVED: 0 M"
+theme_override_font_sizes/font_size = 14
+text = "DISTANCE: 0 M"
 horizontal_alignment = 1
 
 [node name="ShardsLabel" type="Label" parent="PausePanel/VBox"]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.831373, 1, 0.9)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 text = "SHARDS COLLECTED: 0"
 horizontal_alignment = 1
 
-[node name="ControlSpacer" type="Control" parent="PausePanel/VBox"]
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-
 [node name="ResumeButton" type="Button" parent="PausePanel/VBox"]
-custom_minimum_size = Vector2(240, 50)
+custom_minimum_size = Vector2(240, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0.83, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 text = "RESUME RUN"
 
 [node name="RestartButton" type="Button" parent="PausePanel/VBox"]
-custom_minimum_size = Vector2(240, 50)
+custom_minimum_size = Vector2(240, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_magenta")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_magenta_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_magenta_hover")
 text = "RESTART RUN"
 
 [node name="MainMenuButton" type="Button" parent="PausePanel/VBox"]
-custom_minimum_size = Vector2(240, 50)
+custom_minimum_size = Vector2(240, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
 theme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
@@ -475,6 +747,22 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.03, 0.04, 0.07, 0.9)
 
+[node name="WindowBg" type="PanelContainer" parent="GameOverPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -215.0
+offset_right = 280.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_window")
+
 [node name="VBox" type="VBoxContainer" parent="GameOverPanel"]
 layout_mode = 1
 anchors_preset = 8
@@ -483,92 +771,115 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -260.0
-offset_top = -170.0
+offset_top = -205.0
 offset_right = 260.0
-offset_bottom = 170.0
+offset_bottom = 205.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 9
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="GameOverPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
-theme_override_font_sizes/font_size = 38
+theme_override_font_sizes/font_size = 32
 text = "PHASE COLLAPSE"
 horizontal_alignment = 1
 
 [node name="NewRecordBadge" type="Label" parent="GameOverPanel/VBox"]
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 17
 text = "★ NEW BEST RECORD! ★"
+horizontal_alignment = 1
+
+[node name="CelebrationBox" type="PanelContainer" parent="GameOverPanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_celebration_box")
+
+[node name="CelebrationVBox" type="VBoxContainer" parent="GameOverPanel/VBox/CelebrationBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CelebrationScoreLabel" type="Label" parent="GameOverPanel/VBox/CelebrationBox/CelebrationVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "NEW HIGH SCORE: 0 PTS"
+horizontal_alignment = 1
+
+[node name="CelebrationDistLabel" type="Label" parent="GameOverPanel/VBox/CelebrationBox/CelebrationVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.65, 1)
+theme_override_font_sizes/font_size = 12
+text = "NEW BEST DISTANCE: 0 M"
 horizontal_alignment = 1
 
 [node name="FinalScoreLabel" type="Label" parent="GameOverPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "FINAL DISTANCE: 0 M"
 horizontal_alignment = 1
 
 [node name="BestScoreLabel" type="Label" parent="GameOverPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.83, 1, 0.9)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 text = "BEST RECORD: 0 M"
 horizontal_alignment = 1
 
 [node name="ShardsLabel" type="Label" parent="GameOverPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.831373, 1, 0.9)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 text = "SHARDS HARVESTED: 0"
 horizontal_alignment = 1
 
 [node name="CycleSummaryLabel" type="Label" parent="GameOverPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.5, 1, 0.9)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 text = "HIGHEST CYCLE REACHED: CYCLE 01"
 horizontal_alignment = 1
 
 [node name="InstructionLabel" type="Label" parent="GameOverPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.72, 0.85, 0.75)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 13
 text = "Tap screen or press SPACE to restart"
 horizontal_alignment = 1
 
 [node name="ControlSpacer" type="Control" parent="GameOverPanel/VBox"]
-custom_minimum_size = Vector2(0, 10)
+custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 
 [node name="ButtonRow" type="HBoxContainer" parent="GameOverPanel/VBox"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 20
+theme_override_constants/separation = 16
 
 [node name="RestartButton" type="Button" parent="GameOverPanel/VBox/ButtonRow"]
-custom_minimum_size = Vector2(180, 50)
+custom_minimum_size = Vector2(170, 46)
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 0.16, 0.51, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_magenta")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_magenta_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_magenta_hover")
 text = "RESTART RUN"
 
 [node name="MainMenuButton" type="Button" parent="GameOverPanel/VBox/ButtonRow"]
-custom_minimum_size = Vector2(180, 50)
+custom_minimum_size = Vector2(170, 46)
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0.83, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
