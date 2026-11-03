@@ -299,29 +299,62 @@ const DEV_DEFAULT_UNLOCK_ALL: bool = false
 ## Runtime property controlling dev testing unlock bypass.
 var dev_unlock_all_worlds: bool = DEV_DEFAULT_UNLOCK_ALL
 
+## Runtime property controlling developer testing mode (dev test mode).
+var dev_test_mode: bool = DEV_DEFAULT_UNLOCK_ALL
+
 
 ## Returns true if the development testing bypass is actively overriding unlock state.
 func is_dev_all_unlocked() -> bool:
 	if not OS.is_debug_build():
 		return false
-	return dev_unlock_all_worlds
+	return dev_test_mode or dev_unlock_all_worlds
+
+
+## Returns true if Developer Test Mode is actively overriding unlock state in a debug build.
+func is_dev_test_mode() -> bool:
+	return is_dev_all_unlocked()
+
+
+## Enables or disables Developer Test Mode at runtime in debug builds.
+func set_dev_test_mode(enabled: bool) -> void:
+	dev_test_mode = enabled and OS.is_debug_build()
+	dev_unlock_all_worlds = dev_test_mode
+	progression_updated.emit()
+
+
+## Convenience method to enable Developer Test Mode.
+func enable_dev_test_mode() -> void:
+	set_dev_test_mode(true)
+
+
+## Convenience method to disable Developer Test Mode.
+func disable_dev_test_mode() -> void:
+	set_dev_test_mode(false)
+
+
+## Toggles Developer Test Mode and returns the new active state.
+func toggle_dev_test_mode() -> bool:
+	set_dev_test_mode(!is_dev_test_mode())
+	return is_dev_test_mode()
 
 
 ## Enables or disables the development testing bypass at runtime.
 func set_dev_unlock_all_worlds(enabled: bool) -> void:
-	dev_unlock_all_worlds = enabled and OS.is_debug_build()
-	progression_updated.emit()
+	set_dev_test_mode(enabled)
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	dev_unlock_all_worlds = false
+	dev_test_mode = false
 	if OS.is_debug_build():
-		# Allow CLI override: e.g. --unlock-all, --normal-progression, --test-sandbox, --save-path=<path>
+		# Allow CLI override: e.g. --unlock-all, --dev-test, --test-mode, --normal-progression, --test-sandbox, --save-path=<path>
 		for arg in OS.get_cmdline_args():
-			if arg == "--unlock-all":
+			if arg == "--unlock-all" or arg == "--dev-test" or arg == "--test-mode":
+				dev_test_mode = true
 				dev_unlock_all_worlds = true
 			elif arg == "--normal-progression":
+				dev_test_mode = false
 				dev_unlock_all_worlds = false
 			elif arg == "--test-sandbox":
 				current_save_path = "user://test_sandbox/sandbox_save.cfg"
@@ -329,6 +362,7 @@ func _ready() -> void:
 				current_save_path = arg.substr("--save-path=".length())
 	else:
 		dev_unlock_all_worlds = false
+		dev_test_mode = false
 
 	load_data()
 
@@ -809,6 +843,7 @@ func _migrate_v3_to_v4(config: ConfigFile, target_path: String = "") -> void:
 
 func _set_defaults() -> void:
 	dev_unlock_all_worlds = false
+	dev_test_mode = false
 	endless_high_score = 0
 	endless_best_distance = 0
 	endless_highest_cycle = 1
@@ -830,6 +865,7 @@ func _set_defaults() -> void:
 ## Resets all progression, records, currency, and skins while strictly preserving audio volumes.
 func reset_all_progress() -> Error:
 	dev_unlock_all_worlds = false
+	dev_test_mode = false
 	var bgm_vol: float = 0.8
 	var sfx_vol: float = 0.9
 	if AudioManager:
@@ -952,6 +988,11 @@ func get_endless_highest_cycle() -> int:
 
 ## Records or updates completion of a campaign level with strictly monotonic best results.
 func record_level_completion(level_id: String, stars: int, time: float, completed_obj_ids: Array) -> void:
+	# In Developer Test Mode: Do NOT pollute live save or modify persistent progression.
+	if is_dev_test_mode():
+		level_completed.emit(level_id, stars)
+		return
+
 	var existing: Dictionary = level_records.get(level_id, {
 		"completed": false,
 		"stars": 0,

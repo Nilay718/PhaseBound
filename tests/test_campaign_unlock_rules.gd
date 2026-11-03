@@ -204,10 +204,10 @@ func _test_campaign_menu_ui_normal_vs_dev() -> void:
 	add_child(menu_dev)
 	await get_tree().process_frame
 
-	assert(menu_dev.title_label.text.contains("[DEV UNLOCK]"), "Dev mode title must show [DEV UNLOCK]")
+	assert(menu_dev.title_label.text.contains("[DEV TEST MODE]") or menu_dev.title_label.text.contains("[DEV UNLOCK]"), "Dev mode title must show testing mode indicator")
 	menu_dev.select_world(2)
 	await get_tree().process_frame
-	assert(menu_dev.world_title_label.text.contains("[DEV ACCESS]"), "Dev mode World 2 banner must show [DEV ACCESS]")
+	assert(menu_dev.world_title_label.text.contains("[DEV ACCESS]") or menu_dev.world_title_label.text.contains("[DEV TEST MODE]"), "Dev mode World 2 banner must show dev access")
 
 	menu_dev.queue_free()
 	await get_tree().process_frame

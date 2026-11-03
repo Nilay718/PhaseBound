@@ -164,10 +164,10 @@ func _test_campaign_menu_ui_dev_indication() -> void:
 	add_child(menu_dev)
 	await get_tree().process_frame
 
-	assert(menu_dev.title_label.text.contains("[DEV UNLOCK]"), "Title label must indicate [DEV UNLOCK] in dev mode")
+	assert(menu_dev.title_label.text.contains("[DEV TEST MODE]") or menu_dev.title_label.text.contains("[DEV UNLOCK]"), "Title label must indicate testing mode")
 	menu_dev.select_world(2)
 	await get_tree().process_frame
-	assert(menu_dev.world_title_label.text.contains("[DEV ACCESS]"), "World banner must indicate [DEV ACCESS] for dev-unlocked world")
+	assert(menu_dev.world_title_label.text.contains("[DEV ACCESS]") or menu_dev.world_title_label.text.contains("[DEV TEST MODE]"), "World banner must indicate dev access for dev-unlocked world")
 	menu_dev.queue_free()
 	await get_tree().process_frame
 
@@ -177,7 +177,7 @@ func _test_campaign_menu_ui_dev_indication() -> void:
 	add_child(menu_norm)
 	await get_tree().process_frame
 
-	assert(not menu_norm.title_label.text.contains("[DEV UNLOCK]"), "Title label must NOT indicate [DEV UNLOCK] when disabled")
+	assert(not menu_norm.title_label.text.contains("[DEV TEST MODE]") and not menu_norm.title_label.text.contains("[DEV UNLOCK]"), "Title label must NOT indicate dev mode when disabled")
 	assert(menu_norm.title_label.text == "CAMPAIGN SECTOR SELECT", "Title label must display normal 'CAMPAIGN SECTOR SELECT'")
 	menu_norm.queue_free()
 	await get_tree().process_frame
